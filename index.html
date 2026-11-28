@@ -6,19 +6,17 @@
   <title>Abhishek &amp; Monisha — Royal Wedding Invitation | 25 January 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ivory: #F6EFE4;
-      --ivory-deep: #EDE2D0;
+      --ivory: #F7F1E7;
       --maroon: #4A0E17;
       --crimson: #6E1420;
       --gold: #C89B3C;
       --gold-light: #F3D58D;
-      --gold-dark: #8E6518;
-      --royal-blue: #0D2B52;
-      --ink: #2C1A12;
-      --ink-muted: #5C4335;
+      --gold-dark: #8A6116;
+      --ink: #24130C;
+      --ink-muted: #52392C;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,56 +33,55 @@
       background: var(--ivory);
     }
 
-    /* Floating Top-Right Controls */
+    /* Discreet Mini Controls in Top-Right */
     .floating-controls {
       position: fixed;
-      top: 16px;
-      right: 16px;
+      top: 12px;
+      right: 12px;
       z-index: 1200;
       display: flex;
-      gap: 10px;
+      gap: 6px;
     }
 
     .ctrl-pill {
-      background: rgba(24, 12, 8, 0.74);
-      backdrop-filter: blur(10px);
+      background: rgba(24, 12, 8, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: var(--gold-light);
-      border: 1px solid rgba(200, 155, 60, 0.55);
-      padding: 8px 15px;
+      border: 1px solid rgba(200, 155, 60, 0.4);
+      padding: 5px 11px;
       border-radius: 999px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 9.5px;
       font-weight: 500;
       letter-spacing: 0.08em;
       cursor: pointer;
-      transition: transform 0.25s ease, background 0.25s ease;
+      transition: background 0.25s ease, opacity 0.25s ease;
     }
 
     .ctrl-pill:hover {
-      transform: translateY(-1px);
-      background: rgba(74, 14, 23, 0.92);
+      background: rgba(74, 14, 23, 0.9);
     }
 
     .ctrl-gold {
-      background: linear-gradient(135deg, #B88728, #E2BA63);
+      background: rgba(212, 168, 79, 0.88);
       color: #1F0A0D;
-      font-weight: 700;
+      font-weight: 600;
       border: none;
     }
 
     /* =========================================================
-       1. FULLSCREEN ROYAL PEACOCK GATEWAY & 3D CARVED DOORS
+       1. FULLSCREEN CARVED TEAKWOOD DOORS (100vw x 100dvh)
        ========================================================= */
     .gateway-overlay {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100dvh;
       z-index: 1000;
-      background: #0D0806;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #140A06;
       overflow: hidden;
-      transition: opacity 1.1s ease, visibility 1.1s ease;
+      transition: opacity 1s ease, visibility 1s ease;
     }
 
     .gateway-overlay.opened {
@@ -93,51 +90,27 @@
       pointer-events: none;
     }
 
-    .gateway-arch-bg {
-      position: absolute;
-      inset: 0;
-      background-color: #120B08;
-      background-image: url('gateway-arch.png');
-      background-size: cover;
-      background-position: center top;
-      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .gateway-overlay.opening .gateway-arch-bg {
-      transform: scale(1.38);
-    }
-
-    .gateway-vignette {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 58%, transparent 25%, rgba(6, 3, 2, 0.72) 100%);
-      pointer-events: none;
-    }
-
     .door-portal {
       position: relative;
-      width: min(440px, 68vw);
-      height: min(640px, 76vh);
-      margin-top: 9vh;
-      perspective: 1600px;
+      width: 100%;
+      height: 100%;
+      perspective: 1800px;
       cursor: pointer;
       display: flex;
-      border-radius: 210px 210px 6px 6px;
-      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.85), 0 0 0 3px rgba(212, 168, 79, 0.65);
       overflow: hidden;
-      transition: transform 2.1s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .gateway-overlay.opening .door-portal {
-      transform: scale(1.45);
+      transform: scale(1.18);
     }
 
     .door-inner-glow {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, #FFFDF7 0%, #FFE4A3 48%, #E6A94A 100%);
+      background: radial-gradient(circle at 50% 50%, #FFFDF8 0%, #FFE6A8 50%, #E5A94C 100%);
       opacity: 0;
-      transition: opacity 0.9s ease;
+      transition: opacity 0.85s ease;
     }
 
     .gateway-overlay.opening .door-inner-glow {
@@ -151,8 +124,8 @@
       background-image: url('teak-doors.png');
       background-size: 200% 100%;
       background-repeat: no-repeat;
-      background-color: #2A150B;
-      transition: transform 1.85s cubic-bezier(0.25, 0.9, 0.3, 1);
+      background-color: #26130A;
+      transition: transform 1.8s cubic-bezier(0.25, 0.9, 0.3, 1);
       backface-visibility: hidden;
       z-index: 2;
     }
@@ -160,17 +133,17 @@
     .door-left {
       background-position: 0% center;
       transform-origin: left center;
-      border-right: 1px solid rgba(243, 213, 141, 0.45);
+      border-right: 1px solid rgba(243, 213, 141, 0.35);
     }
 
     .door-right {
       background-position: 100% center;
       transform-origin: right center;
-      border-left: 1px solid rgba(243, 213, 141, 0.45);
+      border-left: 1px solid rgba(243, 213, 141, 0.35);
     }
 
-    .gateway-overlay.opening .door-left { transform: rotateY(-108deg); }
-    .gateway-overlay.opening .door-right { transform: rotateY(108deg); }
+    .gateway-overlay.opening .door-left { transform: rotateY(-106deg); }
+    .gateway-overlay.opening .door-right { transform: rotateY(106deg); }
 
     .door-caption {
       position: absolute;
@@ -180,10 +153,16 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding-bottom: 34px;
-      background: linear-gradient(to top, rgba(12, 5, 3, 0.88) 0%, rgba(12, 5, 3, 0.25) 45%, transparent 100%);
+      padding: 0 20px 44px;
+      background: linear-gradient(
+        to top,
+        rgba(10, 4, 2, 0.86) 0%,
+        rgba(10, 4, 2, 0.36) 32%,
+        rgba(10, 4, 2, 0.08) 65%,
+        rgba(10, 4, 2, 0.32) 100%
+      );
       text-align: center;
-      transition: opacity 0.5s ease;
+      transition: opacity 0.45s ease;
     }
 
     .gateway-overlay.opening .door-caption { opacity: 0; }
@@ -191,55 +170,58 @@
     .devanagari-blessing {
       font-family: 'Noto Serif Devanagari', serif;
       color: var(--gold-light);
-      font-size: 13px;
-      letter-spacing: 0.12em;
-      margin-bottom: 6px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      margin-bottom: 4px;
+      opacity: 0.92;
     }
 
     .door-names {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.1rem, 4.4vw, 3.2rem);
-      color: #FFF8EA;
+      font-size: clamp(2.35rem, 6vw, 3.6rem);
+      color: #FFF9EE;
       font-weight: 400;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+      line-height: 1.1;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.9);
     }
 
-    .door-names span { color: var(--gold-light); font-size: 0.8em; }
+    .door-names span {
+      color: var(--gold-light);
+      font-size: 0.82em;
+    }
 
+    /* Refined, small & elegant Tap to Open button */
     .door-cta {
-      margin-top: 12px;
+      margin-top: 14px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 18px;
+      justify-content: center;
+      padding: 7px 22px;
       border-radius: 999px;
-      background: rgba(200, 155, 60, 0.22);
-      border: 1px solid rgba(243, 213, 141, 0.7);
-      color: #FFF4DC;
+      background: rgba(18, 9, 5, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(243, 213, 141, 0.58);
+      color: var(--gold-light);
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.2em;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      animation: subtleGlow 2.4s ease-in-out infinite;
     }
 
-    .pulse-ring {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gold-light);
-      animation: pulseDot 1.8s infinite;
-    }
-
-    @keyframes pulseDot {
-      0% { box-shadow: 0 0 0 0 rgba(243, 213, 141, 0.8); }
-      70% { box-shadow: 0 0 0 10px rgba(243, 213, 141, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(243, 213, 141, 0); }
+    @keyframes subtleGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(243, 213, 141, 0.22); border-color: rgba(243, 213, 141, 0.52); }
+      50% { box-shadow: 0 0 18px 2px rgba(243, 213, 141, 0.35); border-color: rgba(243, 213, 141, 0.9); }
     }
 
     .sun-bloom-flash {
       position: absolute;
       inset: 0;
       z-index: 6;
-      background: radial-gradient(circle at center, #FFFFFF 0%, #FFF2D6 55%, #F6EFE4 100%);
+      background: radial-gradient(circle at center, #FFFFFF 0%, #FFF3DA 55%, var(--ivory) 100%);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.85s ease;
@@ -247,32 +229,33 @@
 
     .gateway-overlay.opening .sun-bloom-flash {
       opacity: 1;
-      transition-delay: 0.95s;
+      transition-delay: 0.9s;
     }
 
     /* =========================================================
-       2. GRAND SUNSET RAJASTHANI PALACE HERO
+       2. GRAND SUNSET RAJASTHANI PALACE HERO (SOFTENED BG FOR CRISP TEXT)
        ========================================================= */
     .palace-hero {
       position: relative;
       width: 100%;
       height: 100vh;
-      min-height: 680px;
+      min-height: 660px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding-top: clamp(54px, 8vh, 88px);
+      padding-top: clamp(64px, 10vh, 104px);
     }
 
     .palace-bg {
       position: absolute;
       inset: 0;
-      background-color: #D89B7A;
+      background-color: #E6C7B2;
       background-image: url('royal-palace.png');
       background-size: cover;
       background-position: center bottom;
+      opacity: 0.58;
       transform: scale(1.03);
       transition: transform 8s ease-out;
     }
@@ -284,22 +267,11 @@
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(252, 232, 206, 0.78) 0%,
-        rgba(247, 198, 156, 0.35) 36%,
-        rgba(30, 14, 18, 0.12) 72%,
+        rgba(247, 241, 231, 0.92) 0%,
+        rgba(247, 241, 231, 0.72) 34%,
+        rgba(247, 241, 231, 0.32) 68%,
         var(--ivory) 100%
       );
-      pointer-events: none;
-    }
-
-    .palace-sun-flare {
-      position: absolute;
-      top: 26%;
-      left: 50%;
-      width: 340px;
-      height: 340px;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(255, 250, 230, 0.85) 0%, rgba(255, 210, 130, 0.25) 45%, transparent 72%);
       pointer-events: none;
     }
 
@@ -312,15 +284,16 @@
 
     .hero-mantra {
       font-family: 'Noto Serif Devanagari', serif;
-      font-size: 13px;
-      color: #6B2318;
-      letter-spacing: 0.12em;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--crimson);
+      letter-spacing: 0.14em;
       margin-bottom: 4px;
     }
 
     .hero-script {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
       color: #5C1A1B;
       margin-bottom: 2px;
     }
@@ -328,11 +301,11 @@
     .hero-names {
       font-family: 'Cinzel', serif;
       font-weight: 700;
-      font-size: clamp(2.1rem, 4.8vw, 4rem);
+      font-size: clamp(2.15rem, 5vw, 3.9rem);
       line-height: 1.08;
-      letter-spacing: 0.14em;
-      color: #4A1219;
-      text-shadow: 0 2px 24px rgba(255, 248, 235, 0.9);
+      letter-spacing: 0.15em;
+      color: var(--maroon);
+      text-shadow: 0 1px 18px rgba(255, 252, 245, 0.95);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -341,18 +314,18 @@
     .hero-names em {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 0.62em;
-      color: #9A6B1E;
+      font-size: 0.6em;
+      color: var(--gold-dark);
       margin: 2px 0;
     }
 
     .hero-subdate {
-      margin-top: 10px;
+      margin-top: 12px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.28em;
-      color: #4A1219;
+      color: var(--ink);
     }
 
     .scroll-cue {
@@ -365,55 +338,56 @@
       gap: 6px;
       font-family: 'Montserrat', sans-serif;
       font-size: 9px;
-      letter-spacing: 0.25em;
-      color: #FFF8EB;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      color: var(--ink-muted);
     }
 
     .scroll-line {
       width: 1px;
-      height: 28px;
-      background: linear-gradient(to bottom, #FFF8EB, transparent);
+      height: 26px;
+      background: linear-gradient(to bottom, var(--gold-dark), transparent);
     }
 
     /* =========================================================
-       3. WARM IVORY PARCHMENT STAGE + SIDE ROTATING MANDALAS
+       3. WARM IVORY PARCHMENT STAGE + SUBTLE WATERMARK MANDALAS
        ========================================================= */
     .parchment-stage {
       position: relative;
       background: var(--ivory);
       overflow: hidden;
-      padding-bottom: 80px;
+      padding-bottom: 72px;
     }
 
+    /* Low-opacity watermark mandalas so all foreground text is crystal clear */
     .side-mandala {
       position: fixed;
-      width: clamp(260px, 34vw, 460px);
-      height: clamp(260px, 34vw, 460px);
+      width: clamp(250px, 34vw, 440px);
+      height: clamp(250px, 34vw, 440px);
       object-fit: contain;
       mix-blend-mode: multiply;
-      opacity: 0.88;
+      opacity: 0.16;
       pointer-events: none;
       z-index: 1;
       transition: transform 0.1s linear;
     }
 
-    .mandala-left { top: 32%; left: -16%; }
-    .mandala-right { top: 22%; right: -16%; }
+    .mandala-left { top: 30%; left: -16%; }
+    .mandala-right { top: 20%; right: -16%; }
 
     .editorial-section {
       position: relative;
       z-index: 3;
-      max-width: 1040px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 68px 24px;
+      padding: 60px 22px;
       text-align: center;
     }
 
     [data-reveal] {
       opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.85s ease, transform 0.85s ease;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
     [data-reveal].in-view {
@@ -423,49 +397,49 @@
 
     .script-lead {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
       color: #5C2B1D;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .royal-heading {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
       font-weight: 700;
       letter-spacing: 0.16em;
       color: var(--maroon);
-      margin-bottom: 34px;
+      margin-bottom: 32px;
     }
 
     /* 3A. SLIDING JHAROKHA DATE SHUTTER */
     .jharokha-banner-section {
       position: relative;
       z-index: 4;
-      max-width: 560px;
-      margin: -18px auto 12px;
+      max-width: 520px;
+      margin: -14px auto 8px;
       padding: 0 20px;
       text-align: center;
     }
 
     .jharokha-frame {
       background: linear-gradient(135deg, #B9872A, #F2D283, #9E6E1A);
-      padding: 10px;
+      padding: 9px;
       border-radius: 14px 14px 6px 6px;
-      box-shadow: 0 18px 42px rgba(44, 26, 18, 0.22);
+      box-shadow: 0 16px 38px rgba(44, 26, 18, 0.18);
     }
 
     .jharokha-top-crest {
       font-family: 'Noto Serif Devanagari', serif;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #3A1508;
-      padding-bottom: 6px;
+      padding-bottom: 5px;
       letter-spacing: 0.1em;
     }
 
     .jharokha-window {
       position: relative;
-      height: 138px;
+      height: 128px;
       background: radial-gradient(circle at center, #8B1826 0%, #4A0E17 100%);
       border-radius: 8px;
       overflow: hidden;
@@ -474,28 +448,28 @@
       justify-content: center;
     }
 
-    .jharokha-revealed { color: #FFF7E6; padding: 16px; }
+    .jharokha-revealed { color: #FFF7E6; padding: 14px; }
 
     .jharokha-kicker {
       display: block;
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 0.25em;
       color: var(--gold-light);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .jharokha-revealed h2 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+      font-size: clamp(1.1rem, 2.4vw, 1.45rem);
       letter-spacing: 0.12em;
       color: #FFFFFF;
     }
 
     .jharokha-revealed p {
-      margin-top: 6px;
+      margin-top: 5px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 0.2em;
       color: var(--gold-light);
     }
@@ -520,105 +494,99 @@
     .jharokha-banner-section.open .shutter-left { transform: translateX(-95%); }
     .jharokha-banner-section.open .shutter-right { transform: translateX(95%); }
 
-    /* 3B. COUNTDOWN JHAROKHAS & SCRATCH CARD */
+    /* 3B. COUNTDOWN & SCRATCH CARD */
     .mini-crest-mandala {
-      width: 72px;
-      height: 72px;
+      width: 64px;
+      height: 64px;
       mix-blend-mode: multiply;
+      opacity: 0.75;
       margin-bottom: 10px;
     }
 
     .editorial-subtitle {
       font-size: 1.25rem;
-      color: var(--ink-muted);
-      max-width: 580px;
-      margin: 0 auto 14px;
-    }
-
-    .sanskrit-shloka {
-      font-family: 'Noto Serif Devanagari', serif;
-      font-size: 0.98rem;
-      line-height: 1.8;
-      color: var(--crimson);
-      margin: 14px auto 28px;
+      font-weight: 500;
+      color: var(--ink);
+      max-width: 520px;
+      margin: 0 auto 28px;
     }
 
     .section-kicker {
       font-family: 'Great Vibes', cursive;
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       color: #6B3423;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .countdown-arches {
       display: grid;
-      grid-template-columns: repeat(4, minmax(74px, 118px));
+      grid-template-columns: repeat(4, minmax(70px, 112px));
       justify-content: center;
-      gap: 16px;
-      margin-bottom: 48px;
+      gap: 14px;
+      margin-bottom: 44px;
     }
 
     .arch-counter {
       background: linear-gradient(160deg, #E3B95F, #9B6B19);
-      padding: 5px;
-      border-radius: 64px 64px 10px 10px;
-      box-shadow: 0 12px 26px rgba(74, 14, 23, 0.18);
+      padding: 4px;
+      border-radius: 60px 60px 10px 10px;
+      box-shadow: 0 10px 22px rgba(74, 14, 23, 0.15);
     }
 
     .arch-counter-inner {
       background: radial-gradient(circle at top, #8E1A2A, #4A0E17);
-      border-radius: 59px 59px 7px 7px;
-      padding: 24px 8px 16px;
+      border-radius: 56px 56px 7px 7px;
+      padding: 22px 6px 14px;
       color: #FFF8EB;
     }
 
     .count-num {
       display: block;
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-size: clamp(1.4rem, 3vw, 2.05rem);
       font-weight: 700;
       color: #FFFFFF;
     }
 
     .count-label {
       display: block;
-      margin-top: 4px;
+      margin-top: 3px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
+      font-size: 8.5px;
       letter-spacing: 0.2em;
       color: var(--gold-light);
     }
 
     /* Scratch Card */
     .scratch-card-box {
-      max-width: 440px;
+      max-width: 420px;
       margin: 0 auto;
-      background: rgba(255, 252, 246, 0.85);
-      border: 1px solid rgba(200, 155, 60, 0.35);
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid rgba(200, 155, 60, 0.38);
       border-radius: 16px;
-      padding: 26px 22px;
-      box-shadow: 0 14px 36px rgba(44, 26, 18, 0.08);
+      padding: 24px 20px;
+      box-shadow: 0 12px 32px rgba(44, 26, 18, 0.07);
     }
 
     .scratch-title {
       font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       letter-spacing: 0.18em;
       color: var(--maroon);
     }
 
     .scratch-hint {
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--ink-muted);
-      margin: 4px 0 16px;
+      margin: 4px 0 14px;
     }
 
     .scratch-pad-wrap {
       position: relative;
       width: 100%;
-      max-width: 380px;
-      height: 210px;
+      max-width: 360px;
+      height: 196px;
       margin: 0 auto;
       border-radius: 12px;
       overflow: hidden;
@@ -633,30 +601,30 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       text-align: center;
     }
 
     .scratch-script {
       font-family: 'Great Vibes', cursive;
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       color: var(--crimson);
     }
 
     .scratch-secret strong {
       font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--maroon);
-      margin: 4px 0;
+      margin: 3px 0;
     }
 
     .scratch-secret small {
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold-dark);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .scratch-secret p { font-size: 0.95rem; color: var(--ink-muted); }
@@ -676,7 +644,7 @@
       background: none;
       border: none;
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold-dark);
@@ -684,7 +652,7 @@
       cursor: pointer;
     }
 
-    /* 3C. THE ROYAL COUPLE */
+    /* 3C. THE ROYAL COUPLE (CLEAN & MINIMAL — NO CLUTTER) */
     .couple-showcase {
       display: flex;
       flex-direction: column;
@@ -692,19 +660,19 @@
     }
 
     .mughal-frame-unified {
-      width: min(330px, 84vw);
-      height: min(410px, 102vw);
-      padding: 13px;
-      border-radius: 170px 170px 16px 16px;
+      width: min(300px, 78vw);
+      height: min(375px, 96vw);
+      padding: 12px;
+      border-radius: 155px 155px 16px 16px;
       background: linear-gradient(155deg, #F3D17E, #B8741E, #7A1824);
-      box-shadow: 0 22px 48px rgba(44, 26, 18, 0.22);
-      margin-bottom: 14px;
+      box-shadow: 0 20px 44px rgba(44, 26, 18, 0.2);
+      margin-bottom: 26px;
     }
 
     .mughal-photo-slot {
       width: 100%;
       height: 100%;
-      border-radius: 158px 158px 10px 10px;
+      border-radius: 144px 144px 10px 10px;
       overflow: hidden;
       border: 2px solid #F6DC97;
       background: radial-gradient(circle at top, #7E1B28, #3B0B12);
@@ -731,49 +699,33 @@
 
     .photo-fallback .monogram-crest {
       font-family: 'Cinzel', serif;
-      font-size: 2.4rem;
-      letter-spacing: 0.12em;
+      font-size: 2.5rem;
+      letter-spacing: 0.14em;
       color: #FFF4D8;
       margin-bottom: 8px;
     }
 
     .photo-fallback span {
       font-family: 'Noto Serif Devanagari', serif;
-      font-size: 1.2rem;
-      margin-bottom: 8px;
+      font-size: 1.15rem;
+      opacity: 0.9;
     }
 
-    .photo-fallback small {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      opacity: 0.82;
+    .couple-names-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
     }
 
-    .photo-swap-pill {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      background: rgba(200, 155, 60, 0.16);
-      border: 1px dashed rgba(142, 101, 24, 0.55);
-      padding: 5px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      margin-bottom: 28px;
-    }
-
-    .couple-lineage-duo {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 36px;
-      width: 100%;
-      max-width: 780px;
+    .couple-person {
+      text-align: center;
     }
 
     .role-script {
       font-family: 'Great Vibes', cursive;
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       color: #6B3423;
     }
 
@@ -787,25 +739,25 @@
 
     .person-qual {
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.18em;
       color: var(--gold-dark);
-      margin: 4px 0 8px;
+      margin-top: 4px;
     }
 
-    .person-lineage {
-      font-size: 1.05rem;
-      line-height: 1.55;
-      color: var(--ink-muted);
+    .couple-ampersand {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      color: var(--gold-dark);
     }
 
-    /* 3D. OUR FAMILY */
+    /* 3D. OUR FAMILY (CLEAN PARIVAR JHAROKHAS ONLY) */
     .family-duo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 38px;
-      margin-bottom: 36px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
+      justify-content: center;
+      gap: 36px;
     }
 
     .family-pillar {
@@ -816,11 +768,11 @@
 
     .family-jharokha {
       position: relative;
-      width: 260px;
+      width: 250px;
       padding: 10px;
-      border-radius: 130px 130px 14px 14px;
+      border-radius: 125px 125px 14px 14px;
       margin: 10px 0 22px;
-      box-shadow: 0 14px 32px rgba(44, 26, 18, 0.16);
+      box-shadow: 0 14px 30px rgba(44, 26, 18, 0.15);
     }
 
     .jharokha-emerald {
@@ -834,8 +786,8 @@
     }
 
     .family-jharokha-inner {
-      padding: 46px 14px 32px;
-      border-radius: 120px 120px 8px 8px;
+      padding: 44px 14px 30px;
+      border-radius: 115px 115px 8px 8px;
       border: 1px solid rgba(243, 213, 141, 0.55);
       color: #FFF8EB;
     }
@@ -843,7 +795,7 @@
     .jharokha-emblem {
       display: block;
       font-family: 'Noto Serif Devanagari', serif;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--gold-light);
       margin-bottom: 6px;
     }
@@ -855,10 +807,10 @@
     }
 
     .jharokha-city {
-      margin-top: 6px;
+      margin-top: 5px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
-      letter-spacing: 0.12em;
+      font-size: 8.5px;
+      letter-spacing: 0.14em;
       opacity: 0.85;
     }
 
@@ -872,7 +824,7 @@
       color: #FFF7E6;
       border: 1px solid var(--gold-light);
       font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 600;
       letter-spacing: 0.16em;
       padding: 4px 14px;
@@ -881,63 +833,20 @@
 
     .parents-names {
       font-family: 'Cinzel', serif;
-      font-size: 1.05rem;
+      font-size: 1rem;
       letter-spacing: 0.08em;
       color: var(--maroon);
-      margin-bottom: 10px;
-    }
-
-    .family-detail-text {
-      font-size: 1.02rem;
-      line-height: 1.6;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-    }
-
-    .manuhar-strip {
-      max-width: 780px;
-      margin: 18px auto 0;
-      padding-top: 22px;
-      border-top: 1px solid rgba(200, 155, 60, 0.45);
-    }
-
-    .manuhar-tag {
-      font-family: 'Noto Serif Devanagari', serif;
-      font-weight: 700;
-      color: var(--crimson);
-      font-size: 1.05rem;
-    }
-
-    .manuhar-columns {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .manuhar-verse {
-      font-family: 'Noto Serif Devanagari', serif;
-      font-size: 0.94rem;
-      line-height: 1.7;
-      color: var(--ink);
-    }
-
-    .manuhar-kids {
-      margin-top: 4px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--gold-dark);
+      line-height: 1.5;
     }
 
     /* =========================================================
-       3E. STRAIGHT VERTICAL GOLD LINE TIMELINE & HANGING SCROLLS
+       3E. STRAIGHT VERTICAL GOLD LINE TIMELINE & ELEGANT DATES
        ========================================================= */
-    .festivities-section { max-width: 960px; }
+    .festivities-section { max-width: 920px; }
 
     .timeline-stage {
       position: relative;
-      padding: 24px 0 40px;
+      padding: 20px 0 36px;
     }
 
     .center-gold-line {
@@ -945,14 +854,14 @@
       top: 0;
       bottom: 0;
       left: 50%;
-      width: 2.5px;
+      width: 2px;
       transform: translateX(-50%);
-      background: linear-gradient(to bottom, transparent, var(--gold) 6%, var(--gold) 94%, transparent);
+      background: linear-gradient(to bottom, transparent, var(--gold) 5%, var(--gold) 95%, transparent);
     }
 
     .sliding-lantern {
       position: absolute;
-      top: 24px;
+      top: 20px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 6;
@@ -963,27 +872,27 @@
       transition: top 0.14s ease-out;
     }
 
-    .lantern-rod { width: 2px; height: 18px; background: var(--gold-dark); }
+    .lantern-rod { width: 1.5px; height: 14px; background: var(--gold-dark); }
 
     .lantern-body {
-      width: 34px;
-      height: 48px;
-      border-radius: 16px 16px 10px 10px;
+      width: 26px;
+      height: 38px;
+      border-radius: 13px 13px 8px 8px;
       background: linear-gradient(135deg, #F6D889, #B98324);
-      padding: 4px;
-      box-shadow: 0 8px 22px rgba(185, 131, 36, 0.55);
+      padding: 3px;
+      box-shadow: 0 6px 16px rgba(185, 131, 36, 0.5);
     }
 
     .lantern-core {
       width: 100%;
       height: 100%;
-      border-radius: 12px 12px 7px 7px;
+      border-radius: 10px 10px 5px 5px;
       background: radial-gradient(circle, #FFF7D6 0%, #E09B2D 65%, #6E1420 100%);
     }
 
     .lantern-tassel {
-      width: 8px;
-      height: 16px;
+      width: 6px;
+      height: 12px;
       clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
       background: var(--crimson);
     }
@@ -992,8 +901,8 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
-      gap: 72px;
-      margin-bottom: 48px;
+      gap: 44px;
+      margin-bottom: 40px;
     }
 
     .timeline-col { display: flex; flex-direction: column; }
@@ -1002,156 +911,137 @@
     .row-right .date-col { align-items: flex-end; text-align: right; }
     .row-right .scroll-col { align-items: flex-start; }
 
+    /* Small, refined & elegant event date typography */
+    .date-badge-minimal {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .row-left .date-badge-minimal {
+      padding-left: 12px;
+      border-left: 1.5px solid rgba(200, 155, 60, 0.65);
+    }
+
+    .row-right .date-badge-minimal {
+      padding-right: 12px;
+      border-right: 1.5px solid rgba(200, 155, 60, 0.65);
+    }
+
     .timeline-date {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-style: italic;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
       font-weight: 600;
-      color: var(--ink);
+      letter-spacing: 0.04em;
+      color: var(--maroon);
     }
 
     .timeline-day {
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.2em;
+      font-size: 8.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold-dark);
-      margin-top: 2px;
     }
 
     .hanging-chains {
-      width: 170px;
+      width: 140px;
       display: flex;
       justify-content: space-between;
-      padding: 0 22px;
+      padding: 0 18px;
       margin: 0 auto;
     }
 
     .hanging-chains span {
-      width: 2px;
-      height: 22px;
+      width: 1.5px;
+      height: 18px;
       background: repeating-linear-gradient(to bottom, var(--gold) 0 4px, var(--gold-dark) 4px 7px);
     }
 
     .velvet-scroll {
-      width: min(310px, 100%);
-      filter: drop-shadow(0 14px 24px rgba(44, 26, 18, 0.22));
+      width: min(295px, 100%);
+      filter: drop-shadow(0 12px 20px rgba(44, 26, 18, 0.18));
       transform-origin: top center;
       animation: gentleSway 5.5s ease-in-out infinite;
     }
 
     @keyframes gentleSway {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(0.9deg); }
+      50% { transform: rotate(0.8deg); }
     }
 
     .scroll-roller {
-      height: 14px;
+      height: 12px;
       border-radius: 999px;
       background: linear-gradient(90deg, #7E5612, #F4D382 25%, #B88424 50%, #F4D382 75%, #7E5612);
       border: 1px solid #FFF0C2;
     }
 
     .scroll-body {
-      margin: 0 12px;
-      padding: 20px 18px;
+      margin: 0 10px;
+      padding: 16px 14px;
       background: radial-gradient(circle at top, #851827 0%, #4A0E17 100%);
-      border-left: 3px solid var(--gold);
-      border-right: 3px solid var(--gold);
+      border-left: 2.5px solid var(--gold);
+      border-right: 2.5px solid var(--gold);
       color: #FFF8EB;
       text-align: center;
     }
 
     .scroll-body h3 {
       font-family: 'Cinzel', serif;
-      font-size: 1.05rem;
-      letter-spacing: 0.14em;
+      font-size: clamp(0.85rem, 1.8vw, 1.02rem);
+      letter-spacing: 0.12em;
       color: #FFFFFF;
     }
 
     .scroll-subtitle {
       display: block;
       font-family: 'Great Vibes', cursive;
-      font-size: 1.25rem;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
       color: var(--gold-light);
-      margin: 2px 0 8px;
+      margin: 2px 0 7px;
     }
 
     .scroll-divider {
-      width: 60%;
+      width: 58%;
       height: 1px;
-      margin: 0 auto 10px;
+      margin: 0 auto 8px;
       background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
     }
 
     .scroll-meta {
       font-family: 'Montserrat', sans-serif;
-      font-size: 10.5px;
-      line-height: 1.65;
+      font-size: clamp(9px, 1.5vw, 10.5px);
+      line-height: 1.6;
       color: #F7EAD3;
     }
 
-    /* 3F. ROYAL GALLERY (THREE HANGING GOLD ARCHES) */
-    .gallery-triptych {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr 0.85fr;
-      align-items: center;
-      gap: 24px;
-      max-width: 860px;
-      margin: 0 auto;
-    }
-
-    .arch-window-gold {
-      padding: 10px;
-      border-radius: 160px 160px 12px 12px;
-      background: linear-gradient(155deg, #F3D17E, #9F6F1A);
-      box-shadow: 0 18px 38px rgba(44, 26, 18, 0.22);
-    }
-
-    .arch-window-gold img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      border-radius: 150px 150px 8px 8px;
-      border: 2px solid #FFF0C4;
-    }
-
-    .gallery-caption-plaque {
-      display: inline-block;
-      margin-top: 22px;
-      padding: 8px 28px;
-      background: var(--maroon);
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
-      border-radius: 6px;
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.55rem;
-    }
-
-    /* 3G. THE VENUE (DEEP MAROON CARD + EMBEDDED MAP) */
+    /* 3F. THE VENUE (CLEAN DEEP MAROON CARD + EMBEDDED MAP) */
     .maroon-venue-card {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 28px;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 26px;
       align-items: center;
       background: radial-gradient(circle at top left, #6B1422 0%, #3D0A12 100%);
       border: 2px solid var(--gold);
       border-radius: 20px;
-      padding: 36px;
+      padding: 34px;
       color: #FFF8EB;
       text-align: left;
-      box-shadow: 0 24px 56px rgba(44, 26, 18, 0.28);
+      box-shadow: 0 22px 50px rgba(44, 26, 18, 0.24);
     }
 
     .venue-script {
       font-family: 'Great Vibes', cursive;
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       color: var(--gold-light);
     }
 
     .venue-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
       letter-spacing: 0.14em;
       color: #FFFFFF;
       margin: 2px 0 18px;
@@ -1162,7 +1052,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .venue-info-list li {
@@ -1177,12 +1067,12 @@
 
     .gold-directions-btn {
       display: inline-block;
-      padding: 12px 28px;
+      padding: 11px 26px;
       border-radius: 999px;
       background: linear-gradient(135deg, #F0CB75, #B88424);
       color: #24090D;
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.18em;
       text-decoration: none;
@@ -1192,62 +1082,53 @@
 
     .gold-directions-btn:hover { transform: translateY(-2px); }
 
-    .venue-rsvp-footer {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(243, 213, 141, 0.28);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10.5px;
-      line-height: 1.7;
-      color: #E6D3B3;
-    }
-
-    .rsvp-links a { color: var(--gold-light); text-decoration: none; }
-
     .map-gold-frame {
       border: 2px solid var(--gold);
       border-radius: 14px;
       overflow: hidden;
-      height: 290px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      height: 260px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
     }
 
     .map-gold-frame iframe { width: 100%; height: 100%; border: 0; }
 
-    .royal-footer { margin-top: 44px; color: var(--ink-muted); }
-    .royal-footer p { font-family: 'Noto Serif Devanagari', serif; font-weight: 700; color: var(--maroon); margin-bottom: 4px; }
-    .royal-footer small { font-family: 'Montserrat', sans-serif; font-size: 10.5px; }
-
-    @media (max-width: 780px) {
-      .timeline-row { grid-template-columns: 1fr; gap: 14px; padding-left: 28px; }
-      .center-gold-line, .sliding-lantern { left: 16px; }
-      .row-left .scroll-col, .row-right .scroll-col,
-      .row-left .date-col, .row-right .date-col { align-items: flex-start; text-align: left; }
-      .row-right .date-col { order: -1; }
-      .gallery-triptych { grid-template-columns: 1fr; max-width: 320px; }
-      .maroon-venue-card { grid-template-columns: 1fr; padding: 24px; }
-      .side-mandala { opacity: 0.45; }
+    /* Mobile Refinement: Keep Center Gold Line Timeline intact */
+    @media (max-width: 680px) {
+      .timeline-row {
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+      .hanging-chains {
+        width: 96px;
+        padding: 0 12px;
+      }
+      .scroll-body {
+        margin: 0 6px;
+        padding: 12px 10px;
+      }
+      .maroon-venue-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .side-mandala {
+        opacity: 0.13;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Floating Reel & Gateway Controls -->
+  <!-- Discreet Top-Right Controls -->
   <div class="floating-controls" id="floatingControls">
-    <button class="ctrl-pill" id="btnReplayDoors" title="Replay Royal Gateway">
-      <span>⛩ Replay Doors</span>
-    </button>
-    <button class="ctrl-pill ctrl-gold" id="btnAutoTour" title="Auto-Play Smooth Reel Tour">
-      <span id="tourBtnLabel">▶ Play Reel Tour</span>
+    <button class="ctrl-pill" id="btnReplayDoors" title="Replay Royal Doors">⛩ Replay</button>
+    <button class="ctrl-pill ctrl-gold" id="btnAutoTour" title="Play Smooth Reel">
+      <span id="tourBtnLabel">▶ Play Reel</span>
     </button>
   </div>
 
-  <!-- 1. FULLSCREEN ROYAL PEACOCK GATEWAY & CARVED TEAK DOORS -->
+  <!-- 1. FULLSCREEN CARVED TEAKWOOD ROYAL DOORS -->
   <section class="gateway-overlay" id="gatewayOverlay" aria-label="Royal Palace Gateway">
-    <div class="gateway-arch-bg"></div>
-    <div class="gateway-vignette"></div>
-
-    <div class="door-portal" id="doorPortal" role="button" tabindex="0" aria-label="Tap to open royal palace doors">
+    <div class="door-portal" id="doorPortal" role="button" tabindex="0" aria-label="Tap to open royal invitation">
       <div class="door-inner-glow"></div>
       <div class="door-leaf door-left"></div>
       <div class="door-leaf door-right"></div>
@@ -1255,10 +1136,7 @@
       <div class="door-caption" id="doorCaption">
         <p class="devanagari-blessing">॥ श्री गणेशाय नमः ॥</p>
         <h2 class="door-names">Abhishek <span>&amp;</span> Monisha</h2>
-        <div class="door-cta">
-          <span class="pulse-ring"></span>
-          <span>TAP TO OPEN ROYAL INVITATION</span>
-        </div>
+        <div class="door-cta">TAP TO OPEN</div>
       </div>
     </div>
 
@@ -1269,10 +1147,9 @@
   <header class="palace-hero" id="palaceHero">
     <div class="palace-bg" id="palaceBg"></div>
     <div class="palace-sky-gradient"></div>
-    <div class="palace-sun-flare"></div>
 
     <div class="palace-hero-content">
-      <p class="hero-mantra">॥ श्री महावीराय नमः ॥ &nbsp;•&nbsp; ॥ श्री गणेशाय नमः ॥</p>
+      <p class="hero-mantra">॥ श्री महावीराय नमः ॥</p>
       <p class="hero-script">Shubh Vivah</p>
       <h1 class="hero-names">
         <span>ABHISHEK</span>
@@ -1288,10 +1165,10 @@
     </div>
   </header>
 
-  <!-- 3. WARM IVORY PARCHMENT EDITORIAL BODY + ROTATING MANDALAS -->
+  <!-- 3. WARM IVORY PARCHMENT STAGE + SUBTLE ROTATING MANDALAS -->
   <main class="parchment-stage" id="parchmentStage">
-    <img src="blue-mandala.png" alt="" class="side-mandala mandala-left" id="mandalaLeft" aria-hidden="true" onerror="this.style.display='none'" />
-    <img src="blue-mandala.png" alt="" class="side-mandala mandala-right" id="mandalaRight" aria-hidden="true" onerror="this.style.display='none'" />
+    <img src="blue-mandala.png" alt="" class="side-mandala mandala-left" id="mandalaLeft" aria-hidden="true" />
+    <img src="blue-mandala.png" alt="" class="side-mandala mandala-right" id="mandalaRight" aria-hidden="true" />
 
     <!-- 3A. SLIDING JHAROKHA SHUTTER DATE REVEAL -->
     <section class="jharokha-banner-section" id="jharokhaSection">
@@ -1309,18 +1186,13 @@
       </div>
     </section>
 
-    <!-- 3B. INVITATION BLESSING & 4 COUNTDOWN JHAROKHAS -->
+    <!-- 3B. COUNTDOWN & SCRATCH CARD -->
     <section class="editorial-section countdown-section" data-reveal>
-      <img src="blue-mandala.png" alt="" class="mini-crest-mandala" aria-hidden="true" onerror="this.style.display='none'" />
+      <img src="blue-mandala.png" alt="" class="mini-crest-mandala" aria-hidden="true" />
       <p class="script-lead">Together with their families</p>
       <p class="editorial-subtitle">
         Request the honour of your presence to celebrate the sacred wedding union of
       </p>
-
-      <div class="sanskrit-shloka">
-        “ दो हंस मिले दो वंश मिले, कलियों ने मिल श्रृंगार किया ।<br />
-        दो दूर देश के पंछियो ने, संग-संग रहना स्वीकार किया ॥ ”
-      </div>
 
       <p class="section-kicker">Counting the moments</p>
       <div class="countdown-arches">
@@ -1338,12 +1210,12 @@
           <div class="scratch-secret">
             <span class="scratch-script">We’re Getting Married!</span>
             <strong>25 January 2027</strong>
-            <small>Save the date • Panigrahan &amp; Pheras</small>
+            <small>Panigrahan &amp; Pheras • Bangalore</small>
             <p>Together with our families, we invite you to bless our new beginning</p>
           </div>
-          <canvas id="scratchCanvas" width="380" height="210"></canvas>
+          <canvas id="scratchCanvas" width="360" height="196"></canvas>
         </div>
-        <button class="text-link-btn" id="btnRevealScratch" type="button">Tap to unveil instantly</button>
+        <button class="text-link-btn" id="btnRevealScratch" type="button">Tap to unveil</button>
       </div>
     </section>
 
@@ -1360,40 +1232,29 @@
             <div class="photo-fallback">
               <div class="monogram-crest">A &amp; M</div>
               <span>चि. अभिषेक &amp; सौ. कां. मोनीषा</span>
-              <small>Upload couple.jpg to GitHub or preview below</small>
             </div>
           </div>
         </div>
-        <label class="photo-swap-pill" title="Preview Couple Photo">
-          📷 Preview Couple Photo
-          <input type="file" accept="image/*" hidden onchange="previewPortrait(event, 'couplePhoto')" />
-        </label>
 
-        <div class="couple-lineage-duo">
-          <div>
+        <div class="couple-names-row">
+          <div class="couple-person">
             <span class="role-script">The Groom</span>
             <h3 class="person-name">ABHISHEK DHILIWAL</h3>
             <p class="person-qual">B.B.A</p>
-            <p class="person-lineage">
-              Son of <strong>Smt. Munnidevi &amp; Shri Arjunlal Dhiliwal</strong><br />
-              Grandson of Late Smt. Dhapubai &amp; Late Shri Moolchandji Dhiliwal
-            </p>
           </div>
 
-          <div>
+          <span class="couple-ampersand">&amp;</span>
+
+          <div class="couple-person">
             <span class="role-script">The Bride</span>
             <h3 class="person-name">DR. MONISHA MEHTA</h3>
             <p class="person-qual">Doctor P.T.</p>
-            <p class="person-lineage">
-              Daughter of <strong>Smt. Sumandevi &amp; Shri Lalitkumarji Sa Mehta</strong><br />
-              Granddaughter of Smt. Bhanwardevi &amp; Late Shri Umraosinghji Sa Mehta
-            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3D. OUR FAMILY -->
+    <!-- 3D. OUR FAMILY (CLEAN PARIVAR JHAROKHAS ONLY) -->
     <section class="editorial-section family-section" data-reveal>
       <p class="script-lead">With love and blessings</p>
       <h2 class="royal-heading">OUR FAMILY</h2>
@@ -1410,12 +1271,6 @@
             <div class="crimson-ribbon">PARENTS OF THE GROOM</div>
           </div>
           <h4 class="parents-names">SMT. MUNNIDEVI &amp; SHRI ARJUNLAL DHILIWAL</h4>
-          <p class="family-detail-text">
-            <strong>Darshanabhilashi:</strong> Sampatlal, Arjunlal, Dineshkumar, Bhagwatilal, Hastimal, Mukeshkumar, Mahaveerkumar, Arvindkumar, Rajeshkumar, Rishabhkumar, Abhishekkumar, Jaykumar, Yugkumar, Nihankumar &amp; Entire Dhiliwal Family.
-          </p>
-          <p class="family-detail-text">
-            <strong>Swagatotsuk:</strong> Suman–Mukeshkumar, Sangeeta–Mahaveerkumar, Madhu–Arvindkumar, Shilpa–Rajeshkumar, Abhishek, Rishabh, Jay, Yug, Nihan Dhiliwal.
-          </p>
         </div>
 
         <div class="family-pillar">
@@ -1423,32 +1278,12 @@
           <div class="family-jharokha jharokha-rani">
             <div class="family-jharokha-inner">
               <span class="jharokha-emblem">॥ श्री महावीराय नमः ॥</span>
-              <p class="jharokha-sub">MEHTA &amp; CHIPPAD PARIVAR</p>
-              <p class="jharokha-city">Bangalore • Deogarh • Idar (Raipur)</p>
+              <p class="jharokha-sub">MEHTA PARIVAR</p>
+              <p class="jharokha-city">Bangalore • Deogarh</p>
             </div>
             <div class="crimson-ribbon">PARENTS OF THE BRIDE</div>
           </div>
           <h4 class="parents-names">SMT. SUMANDEVI &amp; SHRI LALITKUMARJI MEHTA</h4>
-          <p class="family-detail-text">
-            <strong>Samdhi Shreshtha (Mehta Family):</strong> Shri Prakashchandji Sa, Kulwantsinghji Sa, Lalitkumarji Sa, Surendrakumarji Sa, Rajeshkumarji Sa, Rahulkumarji Sa, Abhishekkumarji Sa, Anujkumarji Sa, Rudraji Sa, Yuvanji Sa, Aagamji Sa &amp; Entire Mehta Family.
-          </p>
-          <p class="family-detail-text">
-            <strong>Matamah Shreshtha (Chippad Family):</strong> Shri Mohanlalji Sa, Shantilalji Sa, Basantilalji Sa, Hastimalji Sa, Kanhaiyalalji Sa, Bherulalji Sa, Prakashchandji Sa, Devendrakumarji Sa, Sandeepkumarji Sa, Ankitkumarji Sa, Shubhamkumarji Sa, Bhaveshkumarji Sa Chippad.
-          </p>
-        </div>
-      </div>
-
-      <div class="manuhar-strip">
-        <span class="manuhar-tag">॥ मीठी मनुहार ॥</span>
-        <div class="manuhar-columns">
-          <div>
-            <p class="manuhar-verse">“खुशियों की सौगात होगी, जश्न जरा हटके होगा,<br />हमारे चाचु की शादी में अंदाज जरा हटके होगा”</p>
-            <p class="manuhar-kids">— Rahi, Mahi, Nishka, Mishti Dhiliwal</p>
-          </div>
-          <div>
-            <p class="manuhar-verse">“हल्दी है चन्दन है, रिश्तों का बंधन है,<br />हमारे मामा की शादी में, आपका अभिनंदन है”</p>
-            <p class="manuhar-kids">— Dhvinit, Veer, Sachi, Tanush, Vivaan, Kimayra, Krivi, Mivaan</p>
-          </div>
         </div>
       </div>
     </section>
@@ -1466,6 +1301,7 @@
           <div class="lantern-tassel"></div>
         </div>
 
+        <!-- Event 1 -->
         <div class="timeline-row row-left" data-reveal>
           <div class="timeline-col scroll-col">
             <div class="hanging-chains"><span></span><span></span></div>
@@ -1475,22 +1311,26 @@
                 <h3>MUNG BIKHERNA</h3>
                 <span class="scroll-subtitle">Auspicious Inaugural Ritual</span>
                 <div class="scroll-divider"></div>
-                <p class="scroll-meta">🕖 Morning 7:15 AM (प्रातः 7-15 बजे)</p>
-                <p class="scroll-meta">📍 At Residence, Sheshadripuram</p>
+                <p class="scroll-meta">7:15 AM • At Residence</p>
               </div>
               <div class="scroll-roller bottom"></div>
             </div>
           </div>
           <div class="timeline-col date-col">
-            <span class="timeline-date">20 Jan 2027</span>
-            <span class="timeline-day">Wednesday</span>
+            <div class="date-badge-minimal">
+              <span class="timeline-date">20 January 2027</span>
+              <span class="timeline-day">Wednesday</span>
+            </div>
           </div>
         </div>
 
+        <!-- Event 2 -->
         <div class="timeline-row row-right" data-reveal>
           <div class="timeline-col date-col">
-            <span class="timeline-date">24 Jan 2027</span>
-            <span class="timeline-day">Sunday Morning</span>
+            <div class="date-badge-minimal">
+              <span class="timeline-date">24 January 2027</span>
+              <span class="timeline-day">Sunday Morning</span>
+            </div>
           </div>
           <div class="timeline-col scroll-col">
             <div class="hanging-chains"><span></span><span></span></div>
@@ -1500,14 +1340,15 @@
                 <h3>VINAYAK &amp; KALASH</h3>
                 <span class="scroll-subtitle">Sacred Invocation &amp; Ghritpan</span>
                 <div class="scroll-divider"></div>
-                <p class="scroll-meta">🕘 Vinayak 9:00 AM • Ghritpan 9:30 AM</p>
-                <p class="scroll-meta">🕥 Kalash 10:30 AM • The Garden Asia</p>
+                <p class="scroll-meta">Vinayak 9:00 AM • Ghritpan 9:30 AM</p>
+                <p class="scroll-meta">Kalash 10:30 AM • The Garden Asia</p>
               </div>
               <div class="scroll-roller bottom"></div>
             </div>
           </div>
         </div>
 
+        <!-- Event 3 -->
         <div class="timeline-row row-left" data-reveal>
           <div class="timeline-col scroll-col">
             <div class="hanging-chains"><span></span><span></span></div>
@@ -1517,22 +1358,27 @@
                 <h3>DASTUR &amp; SANGEET</h3>
                 <span class="scroll-subtitle">Royal Traditions &amp; Musical Evening</span>
                 <div class="scroll-divider"></div>
-                <p class="scroll-meta">🕒 Dastur 3:00 PM • Sangeet 7:00 PM</p>
-                <p class="scroll-meta">📍 The Garden Asia, Mysore Road</p>
+                <p class="scroll-meta">Dastur 3:00 PM • Sangeet 7:00 PM</p>
+                <p class="scroll-meta">The Garden Asia</p>
               </div>
               <div class="scroll-roller bottom"></div>
             </div>
           </div>
           <div class="timeline-col date-col">
-            <span class="timeline-date">24 Jan 2027</span>
-            <span class="timeline-day">Sunday Evening</span>
+            <div class="date-badge-minimal">
+              <span class="timeline-date">24 January 2027</span>
+              <span class="timeline-day">Sunday Evening</span>
+            </div>
           </div>
         </div>
 
+        <!-- Event 4 -->
         <div class="timeline-row row-right" data-reveal>
           <div class="timeline-col date-col">
-            <span class="timeline-date">25 Jan 2027</span>
-            <span class="timeline-day">Monday Morning</span>
+            <div class="date-badge-minimal">
+              <span class="timeline-date">25 January 2027</span>
+              <span class="timeline-day">Monday Morning</span>
+            </div>
           </div>
           <div class="timeline-col scroll-col">
             <div class="hanging-chains"><span></span><span></span></div>
@@ -1542,14 +1388,15 @@
                 <h3>POOL PARTY &amp; HALDI</h3>
                 <span class="scroll-subtitle">Splash Festivities &amp; Haldi Mehndi</span>
                 <div class="scroll-divider"></div>
-                <p class="scroll-meta">🕖 Pool Party 7:00 AM • Haldi 10:00 AM</p>
-                <p class="scroll-meta">📍 The Garden Asia, Mysore Road</p>
+                <p class="scroll-meta">Pool Party 7:00 AM • Haldi 10:00 AM</p>
+                <p class="scroll-meta">The Garden Asia</p>
               </div>
               <div class="scroll-roller bottom"></div>
             </div>
           </div>
         </div>
 
+        <!-- Event 5 -->
         <div class="timeline-row row-left" data-reveal>
           <div class="timeline-col scroll-col">
             <div class="hanging-chains"><span></span><span></span></div>
@@ -1559,22 +1406,27 @@
                 <h3>VAR NIKASI &amp; BARAAT</h3>
                 <span class="scroll-subtitle">Royal Groom Procession</span>
                 <div class="scroll-divider"></div>
-                <p class="scroll-meta">🕒 Var Nikasi 3:00 PM • Baraat 5:30 PM</p>
-                <p class="scroll-meta">📍 The Garden Asia, Mysore Road</p>
+                <p class="scroll-meta">Var Nikasi 3:00 PM • Baraat 5:30 PM</p>
+                <p class="scroll-meta">The Garden Asia</p>
               </div>
               <div class="scroll-roller bottom"></div>
             </div>
           </div>
           <div class="timeline-col date-col">
-            <span class="timeline-date">25 Jan 2027</span>
-            <span class="timeline-day">Monday Afternoon</span>
+            <div class="date-badge-minimal">
+              <span class="timeline-date">25 January 2027</span>
+              <span class="timeline-day">Monday Afternoon</span>
+            </div>
           </div>
         </div>
 
+        <!-- Event 6 -->
         <div class="timeline-row row-right" data-reveal>
           <div class="timeline-col date-col">
-            <span class="timeline-date">25 Jan 2027</span>
-            <span class="timeline-day">Monday Night</span>
+            <div class="date-badge-minimal">
+              <span class="timeline-date">25 January 2027</span>
+              <span class="timeline-day">Monday Night</span>
+            </div>
           </div>
           <div class="timeline-col scroll-col">
             <div class="hanging-chains"><span></span><span></span></div>
@@ -1584,8 +1436,8 @@
                 <h3>RECEPTION &amp; PANIGRAHAN</h3>
                 <span class="scroll-subtitle">Aashirwad Samaroh &amp; Sacred Pheras</span>
                 <div class="scroll-divider"></div>
-                <p class="scroll-meta">🕠 Dinner 5:30 PM • Samdhi Milan 7:00 PM</p>
-                <p class="scroll-meta">🔥 Panigrahan (Pheras) 1:30 AM Midnight</p>
+                <p class="scroll-meta">Dinner 5:30 PM • Samdhi Milan 7:00 PM</p>
+                <p class="scroll-meta">Panigrahan 1:30 AM Midnight</p>
               </div>
               <div class="scroll-roller bottom"></div>
             </div>
@@ -1594,30 +1446,7 @@
       </div>
     </section>
 
-    <!-- 3F. ROYAL GALLERY (THREE HANGING GOLD ARCH WINDOWS) -->
-    <section class="editorial-section gallery-section" data-reveal>
-      <p class="script-lead">Moments to treasure</p>
-      <h2 class="royal-heading">ROYAL GALLERY</h2>
-
-      <div class="gallery-triptych">
-        <div class="gallery-arch side-arch">
-          <div class="hanging-chains"><span></span><span></span></div>
-          <div class="arch-window-gold"><img src="gallery-1.png" alt="Royal Palace Courtyard" /></div>
-        </div>
-        <div class="gallery-arch center-arch">
-          <div class="hanging-chains"><span></span><span></span></div>
-          <div class="arch-window-gold"><img src="gallery-2.png" alt="Royal Mandap Pavilion" /></div>
-        </div>
-        <div class="gallery-arch side-arch">
-          <div class="hanging-chains"><span></span><span></span></div>
-          <div class="arch-window-gold"><img src="gallery-3.png" alt="Royal Lake Palace Sunset" /></div>
-        </div>
-      </div>
-
-      <div class="gallery-caption-plaque">Abhishek &amp; Monisha</div>
-    </section>
-
-    <!-- 3G. THE VENUE (DEEP MAROON VELVET CARD WITH EMBEDDED MAP) -->
+    <!-- 3F. THE VENUE -->
     <section class="editorial-section venue-section" data-reveal>
       <p class="script-lead">Where magic awaits</p>
       <h2 class="royal-heading">THE VENUE</h2>
@@ -1629,7 +1458,7 @@
 
           <ul class="venue-info-list">
             <li><span>📍</span><span>No. 40/2, Thagachuguppe Main Road, Kumbalgodu, Mysore Road, Bangalore - 560 074</span></li>
-            <li><span>📅</span><span>Monday, 25 January 2027 (संवत् 2083 माघ कृष्ण 3)</span></li>
+            <li><span>📅</span><span>Monday, 25 January 2027</span></li>
             <li><span>🕔</span><span>5:30 PM Onwards — Aashirwad Samaroh &amp; Priti Bhoj</span></li>
           </ul>
 
@@ -1638,19 +1467,6 @@
              target="_blank" rel="noopener noreferrer">
             GET DIRECTIONS ↗
           </a>
-
-          <div class="venue-rsvp-footer">
-            <p><strong>Residence:</strong> Arjunlal Abhishekkumar Dhiliwal, Kino Apartments, Sheshadripuram, Bangalore - 20</p>
-            <p><strong>Pratishthan:</strong> New Monika International • Monika Group, Bangalore</p>
-            <p class="rsvp-links">
-              <strong>RSVP:</strong>
-              <a href="tel:+919341901304">Sampatlal (9341901304)</a> •
-              <a href="tel:+919343700590">Arjunlal (9343700590)</a> •
-              <a href="tel:+918431084277">Dineshkumar (8431084277)</a> •
-              <a href="tel:+919902879852">Arvindkumar (9902879852)</a> •
-              <a href="tel:+919980124848">Rajeshkumar (9980124848)</a>
-            </p>
-          </div>
         </div>
 
         <div class="venue-map-col">
@@ -1664,15 +1480,47 @@
           </div>
         </div>
       </div>
-
-      <footer class="royal-footer">
-        <p>॥ दिव्य आशीष ॥</p>
-        <small>Late Smt. Dhapubai &amp; Late Shri Moolchandji Dhiliwal • Late Smt. Manjubai &amp; Late Shri Chandmalji Dhiliwal • Late Smt. Sonal Bapna</small>
-      </footer>
     </section>
   </main>
 
   <script>
+    // Auto-resolve image extensions (.png, .jpg, .jpeg) in case iPhone saved as .jpeg/.jpg
+    function resolveAssetFallbacks() {
+      const bgMap = [
+        { selector: '.door-leaf', base: 'teak-doors' },
+        { selector: '.palace-bg', base: 'royal-palace' }
+      ];
+      bgMap.forEach(({ selector, base }) => {
+        const probe = new Image();
+        probe.src = `${base}.png`;
+        probe.onerror = () => {
+          const probeJpg = new Image();
+          probeJpg.src = `${base}.jpg`;
+          probeJpg.onload = () => {
+            document.querySelectorAll(selector).forEach(el => el.style.backgroundImage = `url('${base}.jpg')`);
+          };
+          probeJpg.onerror = () => {
+            document.querySelectorAll(selector).forEach(el => el.style.backgroundImage = `url('${base}.jpeg')`);
+          };
+        };
+      });
+
+      document.querySelectorAll('img[src="blue-mandala.png"]').forEach(img => {
+        img.onerror = function () {
+          if (!this.dataset.triedJpg) {
+            this.dataset.triedJpg = '1';
+            this.src = 'blue-mandala.jpg';
+          } else if (!this.dataset.triedJpeg) {
+            this.dataset.triedJpeg = '1';
+            this.src = 'blue-mandala.jpeg';
+          } else {
+            this.style.display = 'none';
+          }
+        };
+      });
+    }
+    resolveAssetFallbacks();
+
     const gatewayOverlay = document.getElementById('gatewayOverlay');
     const doorPortal = document.getElementById('doorPortal');
     const palaceHero = document.getElementById('palaceHero');
@@ -1712,7 +1560,7 @@
       setTimeout(() => {
         gatewayOverlay.classList.add('opened');
         palaceHero.classList.add('hero-active');
-      }, 1650);
+      }, 1600);
     }
 
     function resetRoyalDoors() {
@@ -1763,9 +1611,9 @@
         scratchCtx.beginPath(); scratchCtx.moveTo(i, 0); scratchCtx.lineTo(i + h, h); scratchCtx.stroke();
       }
       scratchCtx.fillStyle = '#4A2C06';
-      scratchCtx.font = '600 13px Montserrat, sans-serif';
+      scratchCtx.font = '600 12px Montserrat, sans-serif';
       scratchCtx.textAlign = 'center';
-      scratchCtx.fillText('✦ SCRATCH GOLD FOIL TO REVEAL ✦', w / 2, h / 2 + 5);
+      scratchCtx.fillText('✦ SCRATCH GOLD FOIL ✦', w / 2, h / 2 + 4);
     }
 
     function scratchAt(cx, cy) {
@@ -1773,7 +1621,7 @@
       const r = scratchCanvas.getBoundingClientRect();
       scratchCtx.globalCompositeOperation = 'destination-out';
       scratchCtx.beginPath();
-      scratchCtx.arc((cx - r.left) * (scratchCanvas.width / r.width), (cy - r.top) * (scratchCanvas.height / r.height), 26, 0, Math.PI * 2);
+      scratchCtx.arc((cx - r.left) * (scratchCanvas.width / r.width), (cy - r.top) * (scratchCanvas.height / r.height), 25, 0, Math.PI * 2);
       scratchCtx.fill();
     }
 
@@ -1792,19 +1640,6 @@
     document.getElementById('btnRevealScratch').addEventListener('click', revealScratchCard);
     initScratchFoil();
 
-    function previewPortrait(event, imgId) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = document.getElementById(imgId);
-        img.src = reader.result;
-        img.style.display = 'block';
-        if (img.nextElementSibling) img.nextElementSibling.style.display = 'none';
-      };
-      reader.readAsDataURL(file);
-    }
-
     const mandalaLeft = document.getElementById('mandalaLeft');
     const mandalaRight = document.getElementById('mandalaRight');
     const jharokhaSection = document.getElementById('jharokhaSection');
@@ -1812,7 +1647,7 @@
     const slidingLantern = document.getElementById('slidingLantern');
 
     function handleScrollEffects() {
-      const deg = window.scrollY * 0.06;
+      const deg = window.scrollY * 0.05;
       mandalaLeft.style.transform = `rotate(${deg}deg)`;
       mandalaRight.style.transform = `rotate(${-deg}deg)`;
       if (jharokhaSection.getBoundingClientRect().top < window.innerHeight * 0.82) {
@@ -1821,7 +1656,7 @@
       const tRect = timelineStage.getBoundingClientRect();
       const stageH = timelineStage.offsetHeight;
       const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.55 - tRect.top) / stageH));
-      slidingLantern.style.top = `${24 + progress * Math.max(40, stageH - 95)}px`;
+      slidingLantern.style.top = `${20 + progress * Math.max(40, stageH - 80)}px`;
     }
 
     window.addEventListener('scroll', handleScrollEffects, { passive: true });
@@ -1829,13 +1664,13 @@
 
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('in-view'); });
-    }, { threshold: 0.14 });
+    }, { threshold: 0.12 });
     document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
 
     function stopAutoTour() {
       autoTourActive = false;
       if (tourRafId) cancelAnimationFrame(tourRafId);
-      tourBtnLabel.textContent = '▶ Play Reel Tour';
+      tourBtnLabel.textContent = '▶ Play Reel';
     }
 
     function startAutoTour() {
@@ -1843,9 +1678,9 @@
       resetRoyalDoors();
       initScratchFoil();
       autoTourActive = true;
-      tourBtnLabel.textContent = '⏹ Stop Tour';
+      tourBtnLabel.textContent = '⏹ Stop';
 
-      setTimeout(() => { if (autoTourActive) openRoyalDoors(); }, 900);
+      setTimeout(() => { if (autoTourActive) openRoyalDoors(); }, 800);
       setTimeout(() => {
         if (!autoTourActive) return;
         let lastTime = performance.now(), scratchTriggered = false;
@@ -1864,7 +1699,7 @@
           tourRafId = requestAnimationFrame(step);
         }
         tourRafId = requestAnimationFrame(step);
-      }, 3200);
+      }, 3000);
     }
 
     btnAutoTour.addEventListener('click', startAutoTour);
@@ -1873,3 +1708,6 @@
   </script>
 </body>
 </html>
+
+
+         
