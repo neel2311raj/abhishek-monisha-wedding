@@ -1,1713 +1,410 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abhishek &amp; Monisha — Royal Wedding Invitation | 25 January 2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ivory: #F7F1E7;
-      --maroon: #4A0E17;
-      --crimson: #6E1420;
-      --gold: #C89B3C;
-      --gold-light: #F3D58D;
-      --gold-dark: #8A6116;
-      --ink: #24130C;
-      --ink-muted: #52392C;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--ivory);
-      color: var(--ink);
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
-
-    body {
-      overflow-x: hidden;
-      background: var(--ivory);
-    }
-
-    /* Discreet Mini Controls in Top-Right */
-    .floating-controls {
-      position: fixed;
-      top: 12px;
-      right: 12px;
-      z-index: 1200;
-      display: flex;
-      gap: 6px;
-    }
-
-    .ctrl-pill {
-      background: rgba(24, 12, 8, 0.55);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: var(--gold-light);
-      border: 1px solid rgba(200, 155, 60, 0.4);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      transition: background 0.25s ease, opacity 0.25s ease;
-    }
-
-    .ctrl-pill:hover {
-      background: rgba(74, 14, 23, 0.9);
-    }
-
-    .ctrl-gold {
-      background: rgba(212, 168, 79, 0.88);
-      color: #1F0A0D;
-      font-weight: 600;
-      border: none;
-    }
-
-    /* =========================================================
-       1. FULLSCREEN CARVED TEAKWOOD DOORS (100vw x 100dvh)
-       ========================================================= */
-    .gateway-overlay {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      z-index: 1000;
-      background: #140A06;
-      overflow: hidden;
-      transition: opacity 1s ease, visibility 1s ease;
-    }
-
-    .gateway-overlay.opened {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .door-portal {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      perspective: 1800px;
-      cursor: pointer;
-      display: flex;
-      overflow: hidden;
-      transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .gateway-overlay.opening .door-portal {
-      transform: scale(1.18);
-    }
-
-    .door-inner-glow {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 50%, #FFFDF8 0%, #FFE6A8 50%, #E5A94C 100%);
-      opacity: 0;
-      transition: opacity 0.85s ease;
-    }
-
-    .gateway-overlay.opening .door-inner-glow {
-      opacity: 1;
-    }
-
-    .door-leaf {
-      position: relative;
-      width: 50%;
-      height: 100%;
-      background-image: url('teak-doors.png');
-      background-size: 200% 100%;
-      background-repeat: no-repeat;
-      background-color: #26130A;
-      transition: transform 1.8s cubic-bezier(0.25, 0.9, 0.3, 1);
-      backface-visibility: hidden;
-      z-index: 2;
-    }
-
-    .door-left {
-      background-position: 0% center;
-      transform-origin: left center;
-      border-right: 1px solid rgba(243, 213, 141, 0.35);
-    }
-
-    .door-right {
-      background-position: 100% center;
-      transform-origin: right center;
-      border-left: 1px solid rgba(243, 213, 141, 0.35);
-    }
-
-    .gateway-overlay.opening .door-left { transform: rotateY(-106deg); }
-    .gateway-overlay.opening .door-right { transform: rotateY(106deg); }
-
-    .door-caption {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      padding: 0 20px 44px;
-      background: linear-gradient(
-        to top,
-        rgba(10, 4, 2, 0.86) 0%,
-        rgba(10, 4, 2, 0.36) 32%,
-        rgba(10, 4, 2, 0.08) 65%,
-        rgba(10, 4, 2, 0.32) 100%
-      );
-      text-align: center;
-      transition: opacity 0.45s ease;
-    }
-
-    .gateway-overlay.opening .door-caption { opacity: 0; }
-
-    .devanagari-blessing {
-      font-family: 'Noto Serif Devanagari', serif;
-      color: var(--gold-light);
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      margin-bottom: 4px;
-      opacity: 0.92;
-    }
-
-    .door-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.35rem, 6vw, 3.6rem);
-      color: #FFF9EE;
-      font-weight: 400;
-      line-height: 1.1;
-      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.9);
-    }
-
-    .door-names span {
-      color: var(--gold-light);
-      font-size: 0.82em;
-    }
-
-    /* Refined, small & elegant Tap to Open button */
-    .door-cta {
-      margin-top: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 7px 22px;
-      border-radius: 999px;
-      background: rgba(18, 9, 5, 0.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(243, 213, 141, 0.58);
-      color: var(--gold-light);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
-      font-weight: 500;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      animation: subtleGlow 2.4s ease-in-out infinite;
-    }
-
-    @keyframes subtleGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(243, 213, 141, 0.22); border-color: rgba(243, 213, 141, 0.52); }
-      50% { box-shadow: 0 0 18px 2px rgba(243, 213, 141, 0.35); border-color: rgba(243, 213, 141, 0.9); }
-    }
-
-    .sun-bloom-flash {
-      position: absolute;
-      inset: 0;
-      z-index: 6;
-      background: radial-gradient(circle at center, #FFFFFF 0%, #FFF3DA 55%, var(--ivory) 100%);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.85s ease;
-    }
-
-    .gateway-overlay.opening .sun-bloom-flash {
-      opacity: 1;
-      transition-delay: 0.9s;
-    }
-
-    /* =========================================================
-       2. GRAND SUNSET RAJASTHANI PALACE HERO (SOFTENED BG FOR CRISP TEXT)
-       ========================================================= */
-    .palace-hero {
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      min-height: 660px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: clamp(64px, 10vh, 104px);
-    }
-
-    .palace-bg {
-      position: absolute;
-      inset: 0;
-      background-color: #E6C7B2;
-      background-image: url('royal-palace.png');
-      background-size: cover;
-      background-position: center bottom;
-      opacity: 0.58;
-      transform: scale(1.03);
-      transition: transform 8s ease-out;
-    }
-
-    .palace-hero.hero-active .palace-bg { transform: scale(1); }
-
-    .palace-sky-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(247, 241, 231, 0.92) 0%,
-        rgba(247, 241, 231, 0.72) 34%,
-        rgba(247, 241, 231, 0.32) 68%,
-        var(--ivory) 100%
-      );
-      pointer-events: none;
-    }
-
-    .palace-hero-content {
-      position: relative;
-      z-index: 3;
-      text-align: center;
-      padding: 0 20px;
-    }
-
-    .hero-mantra {
-      font-family: 'Noto Serif Devanagari', serif;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--crimson);
-      letter-spacing: 0.14em;
-      margin-bottom: 4px;
-    }
-
-    .hero-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
-      color: #5C1A1B;
-      margin-bottom: 2px;
-    }
-
-    .hero-names {
-      font-family: 'Cinzel', serif;
-      font-weight: 700;
-      font-size: clamp(2.15rem, 5vw, 3.9rem);
-      line-height: 1.08;
-      letter-spacing: 0.15em;
-      color: var(--maroon);
-      text-shadow: 0 1px 18px rgba(255, 252, 245, 0.95);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hero-names em {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 0.6em;
-      color: var(--gold-dark);
-      margin: 2px 0;
-    }
-
-    .hero-subdate {
-      margin-top: 12px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      color: var(--ink);
-    }
-
-    .scroll-cue {
-      position: absolute;
-      bottom: 22px;
-      z-index: 4;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.26em;
-      color: var(--ink-muted);
-    }
-
-    .scroll-line {
-      width: 1px;
-      height: 26px;
-      background: linear-gradient(to bottom, var(--gold-dark), transparent);
-    }
-
-    /* =========================================================
-       3. WARM IVORY PARCHMENT STAGE + SUBTLE WATERMARK MANDALAS
-       ========================================================= */
-    .parchment-stage {
-      position: relative;
-      background: var(--ivory);
-      overflow: hidden;
-      padding-bottom: 72px;
-    }
-
-    /* Low-opacity watermark mandalas so all foreground text is crystal clear */
-    .side-mandala {
-      position: fixed;
-      width: clamp(250px, 34vw, 440px);
-      height: clamp(250px, 34vw, 440px);
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      opacity: 0.16;
-      pointer-events: none;
-      z-index: 1;
-      transition: transform 0.1s linear;
-    }
-
-    .mandala-left { top: 30%; left: -16%; }
-    .mandala-right { top: 20%; right: -16%; }
-
-    .editorial-section {
-      position: relative;
-      z-index: 3;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 60px 22px;
-      text-align: center;
-    }
-
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    [data-reveal].in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .script-lead {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
-      color: #5C2B1D;
-      margin-bottom: 2px;
-    }
-
-    .royal-heading {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: var(--maroon);
-      margin-bottom: 32px;
-    }
-
-    /* 3A. SLIDING JHAROKHA DATE SHUTTER */
-    .jharokha-banner-section {
-      position: relative;
-      z-index: 4;
-      max-width: 520px;
-      margin: -14px auto 8px;
-      padding: 0 20px;
-      text-align: center;
-    }
-
-    .jharokha-frame {
-      background: linear-gradient(135deg, #B9872A, #F2D283, #9E6E1A);
-      padding: 9px;
-      border-radius: 14px 14px 6px 6px;
-      box-shadow: 0 16px 38px rgba(44, 26, 18, 0.18);
-    }
-
-    .jharokha-top-crest {
-      font-family: 'Noto Serif Devanagari', serif;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #3A1508;
-      padding-bottom: 5px;
-      letter-spacing: 0.1em;
-    }
-
-    .jharokha-window {
-      position: relative;
-      height: 128px;
-      background: radial-gradient(circle at center, #8B1826 0%, #4A0E17 100%);
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .jharokha-revealed { color: #FFF7E6; padding: 14px; }
-
-    .jharokha-kicker {
-      display: block;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      letter-spacing: 0.25em;
-      color: var(--gold-light);
-      margin-bottom: 5px;
-    }
-
-    .jharokha-revealed h2 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.1rem, 2.4vw, 1.45rem);
-      letter-spacing: 0.12em;
-      color: #FFFFFF;
-    }
-
-    .jharokha-revealed p {
-      margin-top: 5px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      letter-spacing: 0.2em;
-      color: var(--gold-light);
-    }
-
-    .shutter {
-      position: absolute;
-      top: 0;
-      width: 50%;
-      height: 100%;
-      background:
-        repeating-linear-gradient(90deg, rgba(255, 224, 150, 0.18) 0 2px, transparent 2px 14px),
-        repeating-linear-gradient(0deg, rgba(255, 224, 150, 0.18) 0 2px, transparent 2px 14px),
-        linear-gradient(135deg, #D9A74A, #9C6B19);
-      border: 2px solid #F6DC97;
-      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 2;
-    }
-
-    .shutter-left { left: 0; }
-    .shutter-right { right: 0; }
-
-    .jharokha-banner-section.open .shutter-left { transform: translateX(-95%); }
-    .jharokha-banner-section.open .shutter-right { transform: translateX(95%); }
-
-    /* 3B. COUNTDOWN & SCRATCH CARD */
-    .mini-crest-mandala {
-      width: 64px;
-      height: 64px;
-      mix-blend-mode: multiply;
-      opacity: 0.75;
-      margin-bottom: 10px;
-    }
-
-    .editorial-subtitle {
-      font-size: 1.25rem;
-      font-weight: 500;
-      color: var(--ink);
-      max-width: 520px;
-      margin: 0 auto 28px;
-    }
-
-    .section-kicker {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.8rem;
-      color: #6B3423;
-      margin-bottom: 14px;
-    }
-
-    .countdown-arches {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(70px, 112px));
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 44px;
-    }
-
-    .arch-counter {
-      background: linear-gradient(160deg, #E3B95F, #9B6B19);
-      padding: 4px;
-      border-radius: 60px 60px 10px 10px;
-      box-shadow: 0 10px 22px rgba(74, 14, 23, 0.15);
-    }
-
-    .arch-counter-inner {
-      background: radial-gradient(circle at top, #8E1A2A, #4A0E17);
-      border-radius: 56px 56px 7px 7px;
-      padding: 22px 6px 14px;
-      color: #FFF8EB;
-    }
-
-    .count-num {
-      display: block;
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.4rem, 3vw, 2.05rem);
-      font-weight: 700;
-      color: #FFFFFF;
-    }
-
-    .count-label {
-      display: block;
-      margin-top: 3px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
-      letter-spacing: 0.2em;
-      color: var(--gold-light);
-    }
-
-    /* Scratch Card */
-    .scratch-card-box {
-      max-width: 420px;
-      margin: 0 auto;
-      background: rgba(255, 253, 249, 0.94);
-      border: 1px solid rgba(200, 155, 60, 0.38);
-      border-radius: 16px;
-      padding: 24px 20px;
-      box-shadow: 0 12px 32px rgba(44, 26, 18, 0.07);
-    }
-
-    .scratch-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      letter-spacing: 0.18em;
-      color: var(--maroon);
-    }
-
-    .scratch-hint {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10.5px;
-      color: var(--ink-muted);
-      margin: 4px 0 14px;
-    }
-
-    .scratch-pad-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 360px;
-      height: 196px;
-      margin: 0 auto;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid var(--gold);
-    }
-
-    .scratch-secret {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, #FFFDF8 0%, #F5EAD7 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .scratch-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.65rem;
-      color: var(--crimson);
-    }
-
-    .scratch-secret strong {
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      color: var(--maroon);
-      margin: 3px 0;
-    }
-
-    .scratch-secret small {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      margin-bottom: 5px;
-    }
-
-    .scratch-secret p { font-size: 0.95rem; color: var(--ink-muted); }
-
-    #scratchCanvas {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      cursor: grab;
-      touch-action: none;
-      transition: opacity 0.6s ease;
-    }
-
-    .text-link-btn {
-      margin-top: 10px;
-      background: none;
-      border: none;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    /* 3C. THE ROYAL COUPLE (CLEAN & MINIMAL — NO CLUTTER) */
-    .couple-showcase {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .mughal-frame-unified {
-      width: min(300px, 78vw);
-      height: min(375px, 96vw);
-      padding: 12px;
-      border-radius: 155px 155px 16px 16px;
-      background: linear-gradient(155deg, #F3D17E, #B8741E, #7A1824);
-      box-shadow: 0 20px 44px rgba(44, 26, 18, 0.2);
-      margin-bottom: 26px;
-    }
-
-    .mughal-photo-slot {
-      width: 100%;
-      height: 100%;
-      border-radius: 144px 144px 10px 10px;
-      overflow: hidden;
-      border: 2px solid #F6DC97;
-      background: radial-gradient(circle at top, #7E1B28, #3B0B12);
-      position: relative;
-    }
-
-    .mughal-photo-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .photo-fallback {
-      display: none;
-      width: 100%;
-      height: 100%;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      color: var(--gold-light);
-      text-align: center;
-    }
-
-    .photo-fallback .monogram-crest {
-      font-family: 'Cinzel', serif;
-      font-size: 2.5rem;
-      letter-spacing: 0.14em;
-      color: #FFF4D8;
-      margin-bottom: 8px;
-    }
-
-    .photo-fallback span {
-      font-family: 'Noto Serif Devanagari', serif;
-      font-size: 1.15rem;
-      opacity: 0.9;
-    }
-
-    .couple-names-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 24px;
-    }
-
-    .couple-person {
-      text-align: center;
-    }
-
-    .role-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.6rem;
-      color: #6B3423;
-    }
-
-    .person-name {
-      font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
-      letter-spacing: 0.12em;
-      color: var(--maroon);
-      margin-top: 2px;
-    }
-
-    .person-qual {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      color: var(--gold-dark);
-      margin-top: 4px;
-    }
-
-    .couple-ampersand {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.4rem;
-      color: var(--gold-dark);
-    }
-
-    /* 3D. OUR FAMILY (CLEAN PARIVAR JHAROKHAS ONLY) */
-    .family-duo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
-      justify-content: center;
-      gap: 36px;
-    }
-
-    .family-pillar {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .family-jharokha {
-      position: relative;
-      width: 250px;
-      padding: 10px;
-      border-radius: 125px 125px 14px 14px;
-      margin: 10px 0 22px;
-      box-shadow: 0 14px 30px rgba(44, 26, 18, 0.15);
-    }
-
-    .jharokha-emerald {
-      background: linear-gradient(160deg, #1E7A56, #0E4731);
-      border: 2px solid var(--gold);
-    }
-
-    .jharokha-rani {
-      background: linear-gradient(160deg, #B82962, #6E1238);
-      border: 2px solid var(--gold);
-    }
-
-    .family-jharokha-inner {
-      padding: 44px 14px 30px;
-      border-radius: 115px 115px 8px 8px;
-      border: 1px solid rgba(243, 213, 141, 0.55);
-      color: #FFF8EB;
-    }
-
-    .jharokha-emblem {
-      display: block;
-      font-family: 'Noto Serif Devanagari', serif;
-      font-size: 0.9rem;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-    }
-
-    .jharokha-sub {
-      font-family: 'Cinzel', serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.14em;
-    }
-
-    .jharokha-city {
-      margin-top: 5px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
-      letter-spacing: 0.14em;
-      opacity: 0.85;
-    }
-
-    .crimson-ribbon {
-      position: absolute;
-      bottom: -11px;
-      left: 50%;
-      transform: translateX(-50%);
-      white-space: nowrap;
-      background: #6E1420;
-      color: #FFF7E6;
-      border: 1px solid var(--gold-light);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      padding: 4px 14px;
-      border-radius: 4px;
-    }
-
-    .parents-names {
-      font-family: 'Cinzel', serif;
-      font-size: 1rem;
-      letter-spacing: 0.08em;
-      color: var(--maroon);
-      line-height: 1.5;
-    }
-
-    /* =========================================================
-       3E. STRAIGHT VERTICAL GOLD LINE TIMELINE & ELEGANT DATES
-       ========================================================= */
-    .festivities-section { max-width: 920px; }
-
-    .timeline-stage {
-      position: relative;
-      padding: 20px 0 36px;
-    }
-
-    .center-gold-line {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      transform: translateX(-50%);
-      background: linear-gradient(to bottom, transparent, var(--gold) 5%, var(--gold) 95%, transparent);
-    }
-
-    .sliding-lantern {
-      position: absolute;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 6;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: none;
-      transition: top 0.14s ease-out;
-    }
-
-    .lantern-rod { width: 1.5px; height: 14px; background: var(--gold-dark); }
-
-    .lantern-body {
-      width: 26px;
-      height: 38px;
-      border-radius: 13px 13px 8px 8px;
-      background: linear-gradient(135deg, #F6D889, #B98324);
-      padding: 3px;
-      box-shadow: 0 6px 16px rgba(185, 131, 36, 0.5);
-    }
-
-    .lantern-core {
-      width: 100%;
-      height: 100%;
-      border-radius: 10px 10px 5px 5px;
-      background: radial-gradient(circle, #FFF7D6 0%, #E09B2D 65%, #6E1420 100%);
-    }
-
-    .lantern-tassel {
-      width: 6px;
-      height: 12px;
-      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-      background: var(--crimson);
-    }
-
-    .timeline-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 44px;
-      margin-bottom: 40px;
-    }
-
-    .timeline-col { display: flex; flex-direction: column; }
-    .row-left .scroll-col { align-items: flex-end; }
-    .row-left .date-col { align-items: flex-start; text-align: left; }
-    .row-right .date-col { align-items: flex-end; text-align: right; }
-    .row-right .scroll-col { align-items: flex-start; }
-
-    /* Small, refined & elegant event date typography */
-    .date-badge-minimal {
-      display: inline-flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .row-left .date-badge-minimal {
-      padding-left: 12px;
-      border-left: 1.5px solid rgba(200, 155, 60, 0.65);
-    }
-
-    .row-right .date-badge-minimal {
-      padding-right: 12px;
-      border-right: 1.5px solid rgba(200, 155, 60, 0.65);
-    }
-
-    .timeline-date {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.05rem, 2vw, 1.35rem);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--maroon);
-    }
-
-    .timeline-day {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-    }
-
-    .hanging-chains {
-      width: 140px;
-      display: flex;
-      justify-content: space-between;
-      padding: 0 18px;
-      margin: 0 auto;
-    }
-
-    .hanging-chains span {
-      width: 1.5px;
-      height: 18px;
-      background: repeating-linear-gradient(to bottom, var(--gold) 0 4px, var(--gold-dark) 4px 7px);
-    }
-
-    .velvet-scroll {
-      width: min(295px, 100%);
-      filter: drop-shadow(0 12px 20px rgba(44, 26, 18, 0.18));
-      transform-origin: top center;
-      animation: gentleSway 5.5s ease-in-out infinite;
-    }
-
-    @keyframes gentleSway {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(0.8deg); }
-    }
-
-    .scroll-roller {
-      height: 12px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #7E5612, #F4D382 25%, #B88424 50%, #F4D382 75%, #7E5612);
-      border: 1px solid #FFF0C2;
-    }
-
-    .scroll-body {
-      margin: 0 10px;
-      padding: 16px 14px;
-      background: radial-gradient(circle at top, #851827 0%, #4A0E17 100%);
-      border-left: 2.5px solid var(--gold);
-      border-right: 2.5px solid var(--gold);
-      color: #FFF8EB;
-      text-align: center;
-    }
-
-    .scroll-body h3 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(0.85rem, 1.8vw, 1.02rem);
-      letter-spacing: 0.12em;
-      color: #FFFFFF;
-    }
-
-    .scroll-subtitle {
-      display: block;
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(1.05rem, 2vw, 1.25rem);
-      color: var(--gold-light);
-      margin: 2px 0 7px;
-    }
-
-    .scroll-divider {
-      width: 58%;
-      height: 1px;
-      margin: 0 auto 8px;
-      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
-    }
-
-    .scroll-meta {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(9px, 1.5vw, 10.5px);
-      line-height: 1.6;
-      color: #F7EAD3;
-    }
-
-    /* 3F. THE VENUE (CLEAN DEEP MAROON CARD + EMBEDDED MAP) */
-    .maroon-venue-card {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 26px;
-      align-items: center;
-      background: radial-gradient(circle at top left, #6B1422 0%, #3D0A12 100%);
-      border: 2px solid var(--gold);
-      border-radius: 20px;
-      padding: 34px;
-      color: #FFF8EB;
-      text-align: left;
-      box-shadow: 0 22px 50px rgba(44, 26, 18, 0.24);
-    }
-
-    .venue-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.7rem;
-      color: var(--gold-light);
-    }
-
-    .venue-title {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.4rem, 2.8vw, 2rem);
-      letter-spacing: 0.14em;
-      color: #FFFFFF;
-      margin: 2px 0 18px;
-    }
-
-    .venue-info-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .venue-info-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      line-height: 1.6;
-      color: #F4E6CE;
-    }
-
-    .gold-directions-btn {
-      display: inline-block;
-      padding: 11px 26px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #F0CB75, #B88424);
-      color: #24090D;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-decoration: none;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-      transition: transform 0.25s ease;
-    }
-
-    .gold-directions-btn:hover { transform: translateY(-2px); }
-
-    .map-gold-frame {
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      overflow: hidden;
-      height: 260px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
-    }
-
-    .map-gold-frame iframe { width: 100%; height: 100%; border: 0; }
-
-    /* Mobile Refinement: Keep Center Gold Line Timeline intact */
-    @media (max-width: 680px) {
-      .timeline-row {
-        gap: 24px;
-        margin-bottom: 32px;
-      }
-      .hanging-chains {
-        width: 96px;
-        padding: 0 12px;
-      }
-      .scroll-body {
-        margin: 0 6px;
-        padding: 12px 10px;
-      }
-      .maroon-venue-card {
-        grid-template-columns: 1fr;
-        padding: 24px;
-      }
-      .side-mandala {
-        opacity: 0.13;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Abhishek &amp; Monisha — Wedding Invitation | 25 January 2027</title>
+<meta property="og:title" content="Abhishek &amp; Monisha — Wedding Invitation" />
+<meta property="og:description" content="Monday, 25 January 2027 · The Garden Asia, Bangalore" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F8F1E4;--maroon:#4A0E17;--crimson:#7A1626;--gold:#C89B3C;--gold-l:#F5DB95;--gold-d:#8A6116;--ink:#2A150D;--muted:#5A4032}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--ivory);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif}
+body{overflow-x:hidden;background:var(--ivory)}
+button{font:inherit}
+.gold-text{background:linear-gradient(120deg,#8A6116 0%,#E8C26A 30%,#FFF1BF 50%,#C89B3C 70%,#8A6116 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+
+/* controls */
+.controls{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:1200;display:flex;gap:6px}
+.pill{background:rgba(24,12,8,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--gold-l);border:1px solid rgba(200,155,60,.45);padding:6px 12px;border-radius:999px;font:500 9.5px 'Montserrat',sans-serif;letter-spacing:.08em;cursor:pointer}
+.pill.solid{background:rgba(222,181,92,.92);color:#2A0B0F;border:0;font-weight:600}
+
+/* doors */
+.gateway{position:fixed;inset:0;height:100dvh;z-index:1000;background:#140A06;overflow:hidden;transition:opacity 1s,visibility 1s}
+.gateway.opened{opacity:0;visibility:hidden;pointer-events:none}
+.portal{position:relative;width:100%;height:100%;perspective:1800px;cursor:pointer;display:flex;overflow:hidden;transition:transform 2s cubic-bezier(.22,1,.36,1)}
+.gateway.opening .portal{transform:scale(1.18)}
+.glow{position:absolute;inset:0;background:radial-gradient(circle,#FFFDF8,#FFE6A8 50%,#E5A94C);opacity:0;transition:opacity .85s}
+.gateway.opening .glow{opacity:1}
+.leaf{position:relative;width:50%;height:100%;background:#26130A url('teak-doors.png') no-repeat;background-size:200% 100%;transition:transform 1.8s cubic-bezier(.25,.9,.3,1);backface-visibility:hidden;z-index:2}
+.leaf.l{background-position:0 center;transform-origin:left center;border-right:1px solid rgba(245,219,149,.4)}
+.leaf.r{background-position:100% center;transform-origin:right center;border-left:1px solid rgba(245,219,149,.4)}
+.gateway.opening .l{transform:rotateY(-106deg)}
+.gateway.opening .r{transform:rotateY(106deg)}
+.caption{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px calc(env(safe-area-inset-bottom,0px) + 48px);text-align:center;background:linear-gradient(to top,rgba(10,4,2,.88),rgba(10,4,2,.35) 34%,rgba(10,4,2,.05) 66%,rgba(10,4,2,.35));transition:opacity .45s}
+.gateway.opening .caption{opacity:0}
+.caption .dv{font:500 12px 'Noto Serif Devanagari',serif;color:var(--gold-l);letter-spacing:.14em}
+.caption h2{font:400 clamp(2.5rem,7vw,3.8rem)/1.1 'Great Vibes',cursive;color:#FFF9EE;text-shadow:0 3px 20px #000}
+.caption h2 span{color:var(--gold-l);font-size:.8em}
+.cta{margin-top:16px;padding:8px 24px;border-radius:999px;background:rgba(18,9,5,.55);backdrop-filter:blur(6px);border:1px solid rgba(245,219,149,.6);color:var(--gold-l);font:500 9px 'Montserrat',sans-serif;letter-spacing:.3em;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 20px 2px rgba(245,219,149,.4);border-color:#F5DB95}}
+.flash{position:absolute;inset:0;z-index:6;background:radial-gradient(circle,#fff,#FFF3DA 55%,var(--ivory));opacity:0;pointer-events:none;transition:opacity .85s}
+.gateway.opening .flash{opacity:1;transition-delay:.9s}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
+.hero-bg{position:absolute;inset:0;background:#2A0B12 url('royal-palace.png') center bottom/cover;transform:scale(1.08);transition:transform 9s ease-out}
+.hero.active .hero-bg{transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 38%,rgba(248,241,228,.9) 0%,rgba(248,241,228,.62) 42%,rgba(74,14,23,.28) 100%),linear-gradient(to bottom,transparent 60%,var(--ivory))}
+.hero>*{position:relative;z-index:3}
+.hero-frame{position:absolute!important;z-index:2!important;inset:clamp(14px,3vw,30px);border:1px solid rgba(138,97,22,.55);border-radius:3px;pointer-events:none}
+.hero-frame::after{content:"";position:absolute;inset:6px;border:1px solid rgba(138,97,22,.28)}
+.mantra{font:600 12px 'Noto Serif Devanagari',serif;color:var(--crimson);letter-spacing:.14em}
+.shubh{font:400 clamp(2.1rem,5vw,3rem) 'Great Vibes',cursive;color:#5C1A1B;margin:2px 0 6px}
+.names{font:700 clamp(2.4rem,9vw,4.6rem)/1.05 'Cinzel',serif;letter-spacing:.14em;color:var(--maroon);display:flex;flex-direction:column;align-items:center;text-shadow:0 1px 18px rgba(255,252,245,.9)}
+.names em{font:italic 500 .5em 'Cormorant Garamond',serif;color:var(--gold-d);margin:2px 0}
+.hero-date{margin-top:22px;display:inline-flex;align-items:center;gap:14px;padding:10px 22px;border:1px solid var(--gold);border-radius:999px;background:rgba(255,250,240,.7);font:600 10.5px 'Montserrat',sans-serif;letter-spacing:.24em;color:var(--maroon)}
+.hero-date i{width:4px;height:4px;transform:rotate(45deg);background:var(--gold)}
+.cue{position:absolute!important;bottom:26px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 9px 'Montserrat',sans-serif;letter-spacing:.26em;color:var(--muted)}
+.cue b{width:1px;height:28px;background:linear-gradient(var(--gold-d),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{50%{transform:scaleY(.4);transform-origin:top}}
+.sp{position:absolute;bottom:-10px;width:5px;height:5px;background:radial-gradient(circle,#FFF4C8,#E0A93B);border-radius:50%;opacity:0;animation:rise linear infinite;pointer-events:none;z-index:2}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-70vh) translateX(18px)}}
+
+/* stage */
+.stage{position:relative;overflow:hidden;padding-bottom:40px}
+.mandala{position:fixed;width:clamp(250px,34vw,440px);height:clamp(250px,34vw,440px);object-fit:contain;mix-blend-mode:multiply;opacity:.14;pointer-events:none;z-index:1}
+.m-l{top:30%;left:-16%}.m-r{top:20%;right:-16%}
+.sec{position:relative;z-index:3;max-width:900px;margin:0 auto;padding:64px 22px;text-align:center}
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+[data-reveal].in{opacity:1;transform:none}
+.lead{font:400 clamp(1.9rem,4vw,2.5rem) 'Great Vibes',cursive;color:#5C2B1D}
+.h2{font:700 clamp(1.4rem,3vw,2rem) 'Cinzel',serif;letter-spacing:.16em;color:var(--maroon);margin:2px 0 34px}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 26px;max-width:260px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+.orn i{width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+
+/* DATE REVEAL */
+.reveal-sec{padding-top:56px}
+.arch-wrap{position:relative;max-width:360px;margin:0 auto;padding:10px;border-radius:190px 190px 14px 14px;background:linear-gradient(150deg,#F5DB95,#B8841F 45%,#8A6116 70%,#F0CE7A);box-shadow:0 26px 60px rgba(74,14,23,.28)}
+.arch{position:relative;height:430px;border-radius:180px 180px 8px 8px;overflow:hidden;border:2px solid #FFF0C2;background:radial-gradient(ellipse at 50% 30%,#A01F31 0%,#4A0E17 62%,#2A060C 100%)}
+.arch-crest{position:absolute;top:34px;left:0;right:0;font:600 11px 'Noto Serif Devanagari',serif;color:var(--gold-l);letter-spacing:.12em}
+.date-show{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px 24px;color:#FFF7E6}
+.date-show .k{font:500 9.5px 'Montserrat',sans-serif;letter-spacing:.3em;color:var(--gold-l)}
+.date-show .day{font:italic 600 1.3rem 'Cormorant Garamond',serif;color:var(--gold-l);margin-top:12px}
+.date-show .num{font:700 7.2rem/.95 'Cinzel',serif;filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}
+.date-show .mon{font:600 1.35rem 'Cinzel',serif;letter-spacing:.42em;margin-right:-.42em;color:#fff}
+.date-show hr{width:56%;border:0;height:1px;margin:14px 0 12px;background:linear-gradient(90deg,transparent,var(--gold-l),transparent)}
+.date-show .v{font:500 9.5px/1.8 'Montserrat',sans-serif;letter-spacing:.2em;color:#F7EAD3}
+.date-show>*{opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s}
+.reveal-sec.open .date-show>*{opacity:1;transform:none}
+.reveal-sec.open .date-show>*:nth-child(2){transition-delay:.5s}.reveal-sec.open .date-show>*:nth-child(3){transition-delay:.7s}.reveal-sec.open .date-show>*:nth-child(4){transition-delay:.9s}.reveal-sec.open .date-show>*:nth-child(5){transition-delay:1.1s}.reveal-sec.open .date-show>*:nth-child(6){transition-delay:1.3s}
+.shutter{position:absolute;top:0;width:50.5%;height:100%;z-index:3;background:repeating-linear-gradient(90deg,rgba(255,224,150,.2) 0 2px,transparent 2px 16px),repeating-linear-gradient(0deg,rgba(255,224,150,.2) 0 2px,transparent 2px 16px),linear-gradient(135deg,#DDAE50,#94631A);border:2px solid #F6DC97;transition:transform 1.6s cubic-bezier(.77,0,.18,1)}
+.shutter.a{left:0}.shutter.b{right:0}
+.shutter::after{content:"❖";position:absolute;top:50%;font-size:26px;color:#FFF0C2;opacity:.85;transform:translateY(-50%)}
+.shutter.a::after{right:12px}.shutter.b::after{left:12px}
+.reveal-sec.open .a{transform:translateX(-102%)}.reveal-sec.open .b{transform:translateX(102%)}
+.reveal-tap{margin-top:20px;font:500 10px 'Montserrat',sans-serif;letter-spacing:.22em;color:var(--gold-d)}
+
+/* intro + countdown */
+.intro{font-size:1.3rem;font-weight:500;color:var(--ink);max-width:480px;margin:0 auto 32px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(66px,104px));justify-content:center;gap:12px;margin-bottom:46px}
+.arch-c{background:linear-gradient(160deg,#E3B95F,#9B6B19);padding:3px;border-radius:60px 60px 10px 10px;box-shadow:0 10px 22px rgba(74,14,23,.16)}
+.arch-c div{background:radial-gradient(circle at top,#8E1A2A,#4A0E17);border-radius:57px 57px 7px 7px;padding:22px 4px 13px;color:#fff}
+.arch-c b{display:block;font:700 clamp(1.4rem,5vw,2rem) 'Cinzel',serif}
+.arch-c span{font:500 8px 'Montserrat',sans-serif;letter-spacing:.2em;color:var(--gold-l)}
+.scratch{max-width:400px;margin:0 auto;background:rgba(255,253,249,.95);border:1px solid rgba(200,155,60,.4);border-radius:18px;padding:24px 20px;box-shadow:0 12px 32px rgba(44,26,18,.08)}
+.scratch h3{font:600 1.1rem 'Cinzel',serif;letter-spacing:.18em;color:var(--maroon)}
+.scratch p.h{font:400 10.5px 'Montserrat',sans-serif;color:var(--muted);margin:4px 0 14px}
+.pad{position:relative;height:190px;border-radius:12px;overflow:hidden;border:2px solid var(--gold)}
+.secret{position:absolute;inset:0;background:radial-gradient(#FFFDF8,#F5EAD7);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.secret .s{font:400 1.7rem 'Great Vibes',cursive;color:var(--crimson)}
+.secret strong{font:700 1.15rem 'Cinzel',serif;color:var(--maroon);margin:2px 0}
+.secret small{font:500 9px 'Montserrat',sans-serif;letter-spacing:.16em;color:var(--gold-d);margin-bottom:5px}
+.secret p{font-size:.95rem;color:var(--muted)}
+#sc{position:relative;z-index:2;width:100%;height:100%;touch-action:none;transition:opacity .6s}
+.link{margin-top:10px;background:none;border:0;font:500 9.5px 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);text-decoration:underline;cursor:pointer}
+
+/* couple */
+.frame{width:min(300px,78vw);height:min(380px,98vw);margin:0 auto 28px;padding:11px;border-radius:155px 155px 16px 16px;background:linear-gradient(155deg,#F3D17E,#B8741E,#7A1824);box-shadow:0 22px 46px rgba(44,26,18,.22)}
+.slot{width:100%;height:100%;border-radius:144px 144px 10px 10px;overflow:hidden;border:2px solid #F6DC97;background:radial-gradient(circle at top,#7E1B28,#3B0B12);display:flex;align-items:center;justify-content:center}
+.slot img{width:100%;height:100%;object-fit:cover}
+.mono{font:600 2.6rem 'Cinzel',serif;letter-spacing:.12em;color:#FFF4D8}
+.pair{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:22px}
+.role{font:400 1.6rem 'Great Vibes',cursive;color:#6B3423}
+.pname{font:600 1.2rem 'Cinzel',serif;letter-spacing:.12em;color:var(--maroon)}
+.qual{font:600 10px 'Montserrat',sans-serif;letter-spacing:.18em;color:var(--gold-d);margin-top:4px}
+.amp{font:400 2.6rem 'Great Vibes',cursive;color:var(--gold-d)}
+
+/* timeline */
+.tl{position:relative;max-width:520px;margin:0 auto;padding-left:44px;text-align:left}
+.tl-line{position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:rgba(200,155,60,.28)}
+.tl-fill{position:absolute;left:13px;top:8px;width:2px;height:0;background:linear-gradient(var(--gold),#F5DB95);box-shadow:0 0 10px rgba(200,155,60,.7)}
+.ev{position:relative;margin-bottom:30px}
+.ev::before{content:"";position:absolute;left:-39px;top:6px;width:14px;height:14px;transform:rotate(45deg);background:var(--ivory);border:2px solid var(--gold);transition:background .5s,box-shadow .5s}
+.ev.in::before{background:var(--gold);box-shadow:0 0 0 5px rgba(200,155,60,.2)}
+.ev-date{font:italic 600 1.25rem 'Cormorant Garamond',serif;color:var(--maroon)}
+.ev-date small{font:500 9px 'Montserrat',sans-serif;font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);margin-left:8px}
+.card{margin-top:10px;padding:18px 20px;border-radius:4px 22px 4px 22px;background:radial-gradient(circle at top left,#8A1A2B,#4A0E17 70%);border:1px solid var(--gold);color:#FFF8EB;box-shadow:0 14px 28px rgba(74,14,23,.2)}
+.card h3{font:600 1rem 'Cinzel',serif;letter-spacing:.12em;color:#fff}
+.card .sub{font:400 1.3rem 'Great Vibes',cursive;color:var(--gold-l);margin:1px 0 8px}
+.card p{font:400 11px/1.8 'Montserrat',sans-serif;color:#F7EAD3;border-top:1px solid rgba(245,219,149,.3);padding-top:8px;margin-top:6px}
+.card p+p{border:0;padding:0;margin:0}
+
+/* venue */
+.venue{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center;text-align:left;background:radial-gradient(circle at top left,#6B1422,#3D0A12);border:2px solid var(--gold);border-radius:22px;padding:34px;color:#FFF8EB;box-shadow:0 22px 50px rgba(44,26,18,.26)}
+.venue .j{font:400 1.7rem 'Great Vibes',cursive;color:var(--gold-l)}
+.venue h3{font:700 clamp(1.4rem,3vw,1.9rem) 'Cinzel',serif;letter-spacing:.14em;margin:2px 0 18px}
+.venue ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.venue li{display:flex;gap:10px;font:400 12px/1.6 'Montserrat',sans-serif;color:#F4E6CE}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;font:700 10px 'Montserrat',sans-serif;letter-spacing:.16em;text-decoration:none;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.g{background:linear-gradient(135deg,#F0CB75,#B88424);color:#24090D}
+.btn.o{border:1px solid var(--gold-l);color:var(--gold-l)}
+.map{border:2px solid var(--gold);border-radius:14px;overflow:hidden;height:260px}
+.map iframe{width:100%;height:100%;border:0}
+footer{position:relative;z-index:3;text-align:center;padding:10px 22px calc(env(safe-area-inset-bottom,0px) + 50px)}
+footer .lead{font-size:2.2rem}
+footer p{font:500 10px 'Montserrat',sans-serif;letter-spacing:.2em;color:var(--muted);margin-top:8px}
+
+@media(max-width:680px){.venue{grid-template-columns:1fr;padding:24px}.date-show .num{font-size:6.4rem}.arch{height:410px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
 </head>
 <body>
 
-  <!-- Discreet Top-Right Controls -->
-  <div class="floating-controls" id="floatingControls">
-    <button class="ctrl-pill" id="btnReplayDoors" title="Replay Royal Doors">⛩ Replay</button>
-    <button class="ctrl-pill ctrl-gold" id="btnAutoTour" title="Play Smooth Reel">
-      <span id="tourBtnLabel">▶ Play Reel</span>
-    </button>
+<div class="controls">
+  <button class="pill" id="replay">⛩ Replay</button>
+  <button class="pill solid" id="tour"><span id="tourLbl">▶ Play Reel</span></button>
+</div>
+
+<section class="gateway" id="gate" aria-label="Gateway">
+  <div class="portal" id="portal" role="button" tabindex="0" aria-label="Tap to open invitation">
+    <div class="glow"></div><div class="leaf l"></div><div class="leaf r"></div>
+    <div class="caption">
+      <p class="dv">॥ श्री गणेशाय नमः ॥</p>
+      <h2>Abhishek <span>&amp;</span> Monisha</h2>
+      <div class="cta">TAP TO OPEN</div>
+    </div>
   </div>
+  <div class="flash"></div>
+</section>
 
-  <!-- 1. FULLSCREEN CARVED TEAKWOOD ROYAL DOORS -->
-  <section class="gateway-overlay" id="gatewayOverlay" aria-label="Royal Palace Gateway">
-    <div class="door-portal" id="doorPortal" role="button" tabindex="0" aria-label="Tap to open royal invitation">
-      <div class="door-inner-glow"></div>
-      <div class="door-leaf door-left"></div>
-      <div class="door-leaf door-right"></div>
+<header class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-frame"></div>
+  <p class="mantra">॥ श्री महावीराय नमः ॥</p>
+  <p class="shubh">Shubh Vivah</p>
+  <h1 class="names"><span>ABHISHEK</span><em>&amp;</em><span>MONISHA</span></h1>
+  <div class="hero-date">25 JANUARY 2027 <i></i> BENGALURU</div>
+  <div class="cue"><span>SCROLL</span><b></b></div>
+</header>
 
-      <div class="door-caption" id="doorCaption">
-        <p class="devanagari-blessing">॥ श्री गणेशाय नमः ॥</p>
-        <h2 class="door-names">Abhishek <span>&amp;</span> Monisha</h2>
-        <div class="door-cta">TAP TO OPEN</div>
+<main class="stage">
+  <img src="blue-mandala.png" alt="" class="mandala m-l" id="mL" aria-hidden="true" onerror="this.style.display='none'">
+  <img src="blue-mandala.png" alt="" class="mandala m-r" id="mR" aria-hidden="true" onerror="this.style.display='none'">
+
+  <!-- DATE REVEAL -->
+  <section class="sec reveal-sec" id="rv">
+    <p class="lead">Save the auspicious date</p>
+    <div class="orn"><i></i></div>
+    <div class="arch-wrap">
+      <div class="arch">
+        <p class="arch-crest">॥ संवत् २०८३ माघ कृष्ण ३ ॥</p>
+        <div class="date-show" id="dateShow">
+          <span class="k">THE WEDDING DAY</span>
+          <span class="day">Monday</span>
+          <span class="num gold-text">25</span>
+          <span class="mon">JANUARY</span>
+          <hr>
+          <span class="v">2027<br>THE GARDEN ASIA · BANGALORE</span>
+        </div>
+        <div class="shutter a"></div><div class="shutter b"></div>
       </div>
     </div>
-
-    <div class="sun-bloom-flash" id="sunBloomFlash"></div>
+    <p class="reveal-tap">Scroll to open the doors</p>
   </section>
 
-  <!-- 2. GRAND SUNSET RAJASTHANI PALACE HERO -->
-  <header class="palace-hero" id="palaceHero">
-    <div class="palace-bg" id="palaceBg"></div>
-    <div class="palace-sky-gradient"></div>
-
-    <div class="palace-hero-content">
-      <p class="hero-mantra">॥ श्री महावीराय नमः ॥</p>
-      <p class="hero-script">Shubh Vivah</p>
-      <h1 class="hero-names">
-        <span>ABHISHEK</span>
-        <em>&amp;</em>
-        <span>MONISHA</span>
-      </h1>
-      <p class="hero-subdate">MONDAY, 25 JANUARY 2027 &nbsp;•&nbsp; BENGALURU</p>
+  <!-- COUNTDOWN + SCRATCH -->
+  <section class="sec" data-reveal>
+    <p class="lead">Together with their families</p>
+    <p class="intro">request the honour of your presence at the sacred wedding of</p>
+    <p class="lead" style="font-size:2.3rem;margin-bottom:26px">Counting the moments</p>
+    <div class="cd">
+      <div class="arch-c"><div><b id="d">00</b><span>DAYS</span></div></div>
+      <div class="arch-c"><div><b id="h">00</b><span>HOURS</span></div></div>
+      <div class="arch-c"><div><b id="m">00</b><span>MINS</span></div></div>
+      <div class="arch-c"><div><b id="s">00</b><span>SECS</span></div></div>
     </div>
-
-    <div class="scroll-cue">
-      <span>SCROLL TO EXPLORE</span>
-      <div class="scroll-line"></div>
+    <div class="scratch">
+      <h3>A LITTLE SURPRISE</h3>
+      <p class="h">Scratch the gold foil to reveal</p>
+      <div class="pad">
+        <div class="secret">
+          <span class="s">We’re Getting Married!</span>
+          <strong>25 January 2027</strong>
+          <small>PANIGRAHAN &amp; PHERAS · BANGALORE</small>
+          <p>Come bless our new beginning</p>
+        </div>
+        <canvas id="sc" width="360" height="190"></canvas>
+      </div>
+      <button class="link" id="unveil" type="button">Tap to unveil</button>
     </div>
-  </header>
+  </section>
 
-  <!-- 3. WARM IVORY PARCHMENT STAGE + SUBTLE ROTATING MANDALAS -->
-  <main class="parchment-stage" id="parchmentStage">
-    <img src="blue-mandala.png" alt="" class="side-mandala mandala-left" id="mandalaLeft" aria-hidden="true" />
-    <img src="blue-mandala.png" alt="" class="side-mandala mandala-right" id="mandalaRight" aria-hidden="true" />
+  <!-- COUPLE -->
+  <section class="sec" data-reveal>
+    <p class="lead">With the blessings of our elders</p>
+    <h2 class="h2">THE ROYAL COUPLE</h2>
+    <div class="frame"><div class="slot">
+      <img src="couple.jpg" alt="Abhishek and Monisha" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="mono" style="display:none">A &amp; M</div>
+    </div></div>
+    <div class="pair">
+      <div><span class="role">The Groom</span><h3 class="pname">ABHISHEK DHILIWAL</h3><p class="qual">B.B.A</p></div>
+      <span class="amp">&amp;</span>
+      <div><span class="role">The Bride</span><h3 class="pname">DR. MONISHA MEHTA</h3><p class="qual">DOCTOR P.T.</p></div>
+    </div>
+  </section>
 
-    <!-- 3A. SLIDING JHAROKHA SHUTTER DATE REVEAL -->
-    <section class="jharokha-banner-section" id="jharokhaSection">
-      <div class="jharokha-frame">
-        <div class="jharokha-top-crest">॥ संवत् २०८३ माघ कृष्ण ३ ॥</div>
-        <div class="jharokha-window">
-          <div class="jharokha-revealed">
-            <span class="jharokha-kicker">THE AUSPICIOUS UNION</span>
-            <h2>MONDAY, 25 JANUARY 2027</h2>
-            <p>THE GARDEN ASIA, MYSORE ROAD, BANGALORE</p>
-          </div>
-          <div class="shutter shutter-left"></div>
-          <div class="shutter shutter-right"></div>
+  <!-- FESTIVITIES -->
+  <section class="sec">
+    <p class="lead">Auspicious celebrations</p>
+    <h2 class="h2">THE ROYAL FESTIVITIES</h2>
+    <div class="tl" id="tl">
+      <div class="tl-line"></div><div class="tl-fill" id="fill"></div>
+      <div class="ev" data-reveal><div class="ev-date">20 January 2027<small>Wednesday</small></div>
+        <div class="card"><h3>MUNG BIKHERNA</h3><div class="sub">Auspicious Inaugural Ritual</div><p>7:15 AM · At Residence</p></div></div>
+      <div class="ev" data-reveal><div class="ev-date">24 January 2027<small>Sunday Morning</small></div>
+        <div class="card"><h3>VINAYAK &amp; KALASH</h3><div class="sub">Sacred Invocation &amp; Ghritpan</div><p>Vinayak 9:00 AM · Ghritpan 9:30 AM</p><p>Kalash 10:30 AM · The Garden Asia</p></div></div>
+      <div class="ev" data-reveal><div class="ev-date">24 January 2027<small>Sunday Evening</small></div>
+        <div class="card"><h3>DASTUR &amp; SANGEET</h3><div class="sub">Royal Traditions &amp; Musical Evening</div><p>Dastur 3:00 PM · Sangeet 7:00 PM</p><p>The Garden Asia</p></div></div>
+      <div class="ev" data-reveal><div class="ev-date">25 January 2027<small>Monday Morning</small></div>
+        <div class="card"><h3>POOL PARTY &amp; HALDI</h3><div class="sub">Splash Festivities &amp; Haldi Mehndi</div><p>Pool Party 7:00 AM · Haldi 10:00 AM</p><p>The Garden Asia</p></div></div>
+      <div class="ev" data-reveal><div class="ev-date">25 January 2027<small>Monday Afternoon</small></div>
+        <div class="card"><h3>VAR NIKASI &amp; BARAAT</h3><div class="sub">Royal Groom Procession</div><p>Var Nikasi 3:00 PM · Baraat 5:30 PM</p><p>The Garden Asia</p></div></div>
+      <div class="ev" data-reveal><div class="ev-date">25 January 2027<small>Monday Night</small></div>
+        <div class="card"><h3>RECEPTION &amp; PANIGRAHAN</h3><div class="sub">Aashirwad Samaroh &amp; Sacred Pheras</div><p>Dinner 5:30 PM · Samdhi Milan 7:00 PM</p><p>Panigrahan 1:30 AM (midnight)</p></div></div>
+    </div>
+  </section>
+
+  <!-- VENUE -->
+  <section class="sec" data-reveal>
+    <p class="lead">Where magic awaits</p>
+    <h2 class="h2">THE VENUE</h2>
+    <div class="venue">
+      <div>
+        <span class="j">Join us at</span>
+        <h3>THE GARDEN ASIA</h3>
+        <ul>
+          <li><span>📍</span><span>No. 40/2, Thagachuguppe Main Road, Kumbalgodu, Mysore Road, Bangalore – 560 074</span></li>
+          <li><span>📅</span><span>Monday, 25 January 2027</span></li>
+          <li><span>🕔</span><span>5:30 PM onwards · Aashirwad Samaroh &amp; Priti Bhoj</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn g" target="_blank" rel="noopener" href="https://maps.google.com/?q=The+Garden+Asia+Resort+Kumbalgodu+Mysore+Road+Bangalore">GET DIRECTIONS</a>
+          <a class="btn o" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Abhishek+%26+Monisha+Wedding&dates=20270125T120000Z/20270125T200000Z&location=The+Garden+Asia,+Kumbalgodu,+Mysore+Road,+Bangalore">ADD TO CALENDAR</a>
         </div>
       </div>
-    </section>
+      <div class="map"><iframe title="Map of The Garden Asia" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=The+Garden+Asia+Resort+Kumbalgodu+Mysore+Road+Bangalore&output=embed"></iframe></div>
+    </div>
+  </section>
 
-    <!-- 3B. COUNTDOWN & SCRATCH CARD -->
-    <section class="editorial-section countdown-section" data-reveal>
-      <img src="blue-mandala.png" alt="" class="mini-crest-mandala" aria-hidden="true" />
-      <p class="script-lead">Together with their families</p>
-      <p class="editorial-subtitle">
-        Request the honour of your presence to celebrate the sacred wedding union of
-      </p>
+  <footer>
+    <div class="orn"><i></i></div>
+    <p class="lead">Your presence is our blessing</p>
+    <p>ABHISHEK &amp; MONISHA · 25.01.2027</p>
+  </footer>
+</main>
 
-      <p class="section-kicker">Counting the moments</p>
-      <div class="countdown-arches">
-        <div class="arch-counter"><div class="arch-counter-inner"><span class="count-num" id="cdDays">00</span><span class="count-label">DAYS</span></div></div>
-        <div class="arch-counter"><div class="arch-counter-inner"><span class="count-num" id="cdHours">00</span><span class="count-label">HOURS</span></div></div>
-        <div class="arch-counter"><div class="arch-counter-inner"><span class="count-num" id="cdMins">00</span><span class="count-label">MINUTES</span></div></div>
-        <div class="arch-counter"><div class="arch-counter-inner"><span class="count-num" id="cdSecs">00</span><span class="count-label">SECONDS</span></div></div>
-      </div>
+<script>
+const $=id=>document.getElementById(id);
+const gate=$('gate'),hero=$('hero'),rv=$('rv');
+let doorsOpen=false,touring=false,raf=null;
 
-      <!-- Interactive Brushed-Gold Foil Scratch Card -->
-      <div class="scratch-card-box">
-        <h3 class="scratch-title">SAVE THE DATE</h3>
-        <p class="scratch-hint">Scratch the gold foil below to reveal</p>
-        <div class="scratch-pad-wrap">
-          <div class="scratch-secret">
-            <span class="scratch-script">We’re Getting Married!</span>
-            <strong>25 January 2027</strong>
-            <small>Panigrahan &amp; Pheras • Bangalore</small>
-            <p>Together with our families, we invite you to bless our new beginning</p>
-          </div>
-          <canvas id="scratchCanvas" width="360" height="196"></canvas>
-        </div>
-        <button class="text-link-btn" id="btnRevealScratch" type="button">Tap to unveil</button>
-      </div>
-    </section>
+/* image extension fallbacks (png → jpg → jpeg) */
+[['.leaf','teak-doors'],['.hero-bg','royal-palace']].forEach(([sel,base])=>{
+  const t=new Image();t.src=base+'.png';
+  t.onerror=()=>{const j=new Image();j.src=base+'.jpg';
+    j.onload=()=>document.querySelectorAll(sel).forEach(e=>e.style.backgroundImage=`url('${base}.jpg')`);
+    j.onerror=()=>document.querySelectorAll(sel).forEach(e=>e.style.backgroundImage=`url('${base}.jpeg')`)};
+});
 
-    <!-- 3C. THE ROYAL COUPLE -->
-    <section class="editorial-section couple-section" data-reveal>
-      <p class="script-lead">With the blessings of our elders</p>
-      <h2 class="royal-heading">THE ROYAL COUPLE</h2>
+/* sparkles */
+function sparkles(parent,n){for(let i=0;i<n;i++){const s=document.createElement('i');s.className='sp';
+  s.style.cssText=`left:${Math.random()*100}%;animation-duration:${7+Math.random()*8}s;animation-delay:${-Math.random()*12}s;transform:scale(${.6+Math.random()})`;parent.appendChild(s)}}
+sparkles(hero,26);
 
-      <div class="couple-showcase">
-        <div class="mughal-frame-unified">
-          <div class="mughal-photo-slot">
-            <img src="couple.jpg" alt="Abhishek &amp; Monisha" id="couplePhoto"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="photo-fallback">
-              <div class="monogram-crest">A &amp; M</div>
-              <span>चि. अभिषेक &amp; सौ. कां. मोनीषा</span>
-            </div>
-          </div>
-        </div>
+/* chime */
+function chime(){try{const C=new(window.AudioContext||window.webkitAudioContext)();
+  [261.63,329.63,392,523.25].forEach((f,i)=>{const o=C.createOscillator(),g=C.createGain(),t=C.currentTime+i*.12;
+  o.type='sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.001,t);
+  g.gain.exponentialRampToValueAtTime(.05,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);
+  o.connect(g);g.connect(C.destination);o.start(t);o.stop(t+2.3)})}catch(e){}}
 
-        <div class="couple-names-row">
-          <div class="couple-person">
-            <span class="role-script">The Groom</span>
-            <h3 class="person-name">ABHISHEK DHILIWAL</h3>
-            <p class="person-qual">B.B.A</p>
-          </div>
+function openDoors(){if(doorsOpen)return;doorsOpen=true;chime();gate.classList.add('opening');
+  setTimeout(()=>{gate.classList.add('opened');hero.classList.add('active')},1600)}
+function resetDoors(){stopTour();doorsOpen=false;rv.classList.remove('open');window.scrollTo({top:0,behavior:'instant'});
+  hero.classList.remove('active');gate.classList.remove('opened','opening')}
+$('portal').addEventListener('click',openDoors);
+$('portal').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDoors()}});
+$('replay').addEventListener('click',resetDoors);
 
-          <span class="couple-ampersand">&amp;</span>
+/* countdown (5:30 PM IST) */
+const target=new Date('2027-01-25T17:30:00+05:30').getTime();
+function tick(){const d=Math.max(0,target-Date.now()),p=n=>String(n).padStart(2,'0');
+  $('d').textContent=p(Math.floor(d/864e5));$('h').textContent=p(Math.floor(d/36e5%24));
+  $('m').textContent=p(Math.floor(d/6e4%60));$('s').textContent=p(Math.floor(d/1e3%60))}
+tick();setInterval(tick,1000);
 
-          <div class="couple-person">
-            <span class="role-script">The Bride</span>
-            <h3 class="person-name">DR. MONISHA MEHTA</h3>
-            <p class="person-qual">Doctor P.T.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+/* scratch card */
+const sc=$('sc'),ctx=sc.getContext('2d');let down=false,done=false;
+function foil(){done=false;sc.style.opacity=1;sc.style.pointerEvents='auto';const w=sc.width,h=sc.height;
+  const g=ctx.createLinearGradient(0,0,w,h);[[0,'#D4AF37'],[.35,'#F5D98B'],[.7,'#B8860B'],[1,'#E6C260']].forEach(a=>g.addColorStop(...a));
+  ctx.globalCompositeOperation='source-over';ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='rgba(255,255,255,.25)';for(let i=-h;i<w+h;i+=8){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i+h,h);ctx.stroke()}
+  ctx.fillStyle='#4A2C06';ctx.font='600 12px Montserrat,sans-serif';ctx.textAlign='center';ctx.fillText('✦ SCRATCH HERE ✦',w/2,h/2+4)}
+function scr(x,y){if(done)return;const r=sc.getBoundingClientRect();ctx.globalCompositeOperation='destination-out';
+  ctx.beginPath();ctx.arc((x-r.left)*sc.width/r.width,(y-r.top)*sc.height/r.height,24,0,7);ctx.fill()}
+function unveil(){done=true;sc.style.opacity=0;sc.style.pointerEvents='none'}
+sc.addEventListener('mousedown',e=>{down=true;scr(e.clientX,e.clientY)});
+addEventListener('mouseup',()=>down=false);
+sc.addEventListener('mousemove',e=>down&&scr(e.clientX,e.clientY));
+sc.addEventListener('touchstart',e=>{down=true;scr(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+sc.addEventListener('touchmove',e=>down&&scr(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+sc.addEventListener('touchend',()=>down=false);
+$('unveil').addEventListener('click',unveil);foil();
 
-    <!-- 3D. OUR FAMILY (CLEAN PARIVAR JHAROKHAS ONLY) -->
-    <section class="editorial-section family-section" data-reveal>
-      <p class="script-lead">With love and blessings</p>
-      <h2 class="royal-heading">OUR FAMILY</h2>
+/* scroll effects */
+const tl=$('tl'),fill=$('fill'),mL=$('mL'),mR=$('mR');
+function onScroll(){
+  const y=scrollY*.05;mL.style.transform=`rotate(${y}deg)`;mR.style.transform=`rotate(${-y}deg)`;
+  if(!rv.classList.contains('open')&&rv.getBoundingClientRect().top<innerHeight*.55){rv.classList.add('open');burst()}
+  const r=tl.getBoundingClientRect();
+  fill.style.height=Math.min(r.height-16,Math.max(0,innerHeight*.6-r.top))+'px';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-      <div class="family-duo-grid">
-        <div class="family-pillar">
-          <span class="role-script">The Groom’s Family</span>
-          <div class="family-jharokha jharokha-emerald">
-            <div class="family-jharokha-inner">
-              <span class="jharokha-emblem">॥ श्री गणेशाय नमः ॥</span>
-              <p class="jharokha-sub">DHILIWAL PARIVAR</p>
-              <p class="jharokha-city">Bangalore • Surat • Rajaji Ka Kareda</p>
-            </div>
-            <div class="crimson-ribbon">PARENTS OF THE GROOM</div>
-          </div>
-          <h4 class="parents-names">SMT. MUNNIDEVI &amp; SHRI ARJUNLAL DHILIWAL</h4>
-        </div>
+/* one golden burst when the date is revealed */
+function burst(){const arch=rv.querySelector('.arch');
+  for(let i=0;i<22;i++){const s=document.createElement('i');s.className='sp';
+    s.style.cssText=`left:${20+Math.random()*60}%;bottom:30%;z-index:5;animation:rise 2.6s ease-out ${1+Math.random()*.8}s 1 forwards`;
+    arch.appendChild(s);setTimeout(()=>s.remove(),5200)}}
 
-        <div class="family-pillar">
-          <span class="role-script">The Bride’s Family</span>
-          <div class="family-jharokha jharokha-rani">
-            <div class="family-jharokha-inner">
-              <span class="jharokha-emblem">॥ श्री महावीराय नमः ॥</span>
-              <p class="jharokha-sub">MEHTA PARIVAR</p>
-              <p class="jharokha-city">Bangalore • Deogarh</p>
-            </div>
-            <div class="crimson-ribbon">PARENTS OF THE BRIDE</div>
-          </div>
-          <h4 class="parents-names">SMT. SUMANDEVI &amp; SHRI LALITKUMARJI MEHTA</h4>
-        </div>
-      </div>
-    </section>
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('[data-reveal]').forEach(e=>io.observe(e));
 
-    <!-- 3E. THE ROYAL FESTIVITIES — STRAIGHT VERTICAL GOLD LINE TIMELINE -->
-    <section class="editorial-section festivities-section" id="festivitiesSection">
-      <p class="script-lead">Auspicious celebrations</p>
-      <h2 class="royal-heading">THE ROYAL FESTIVITIES</h2>
-
-      <div class="timeline-stage" id="timelineStage">
-        <div class="center-gold-line"></div>
-        <div class="sliding-lantern" id="slidingLantern" aria-hidden="true">
-          <div class="lantern-rod"></div>
-          <div class="lantern-body"><div class="lantern-core"></div></div>
-          <div class="lantern-tassel"></div>
-        </div>
-
-        <!-- Event 1 -->
-        <div class="timeline-row row-left" data-reveal>
-          <div class="timeline-col scroll-col">
-            <div class="hanging-chains"><span></span><span></span></div>
-            <div class="velvet-scroll">
-              <div class="scroll-roller top"></div>
-              <div class="scroll-body">
-                <h3>MUNG BIKHERNA</h3>
-                <span class="scroll-subtitle">Auspicious Inaugural Ritual</span>
-                <div class="scroll-divider"></div>
-                <p class="scroll-meta">7:15 AM • At Residence</p>
-              </div>
-              <div class="scroll-roller bottom"></div>
-            </div>
-          </div>
-          <div class="timeline-col date-col">
-            <div class="date-badge-minimal">
-              <span class="timeline-date">20 January 2027</span>
-              <span class="timeline-day">Wednesday</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Event 2 -->
-        <div class="timeline-row row-right" data-reveal>
-          <div class="timeline-col date-col">
-            <div class="date-badge-minimal">
-              <span class="timeline-date">24 January 2027</span>
-              <span class="timeline-day">Sunday Morning</span>
-            </div>
-          </div>
-          <div class="timeline-col scroll-col">
-            <div class="hanging-chains"><span></span><span></span></div>
-            <div class="velvet-scroll">
-              <div class="scroll-roller top"></div>
-              <div class="scroll-body">
-                <h3>VINAYAK &amp; KALASH</h3>
-                <span class="scroll-subtitle">Sacred Invocation &amp; Ghritpan</span>
-                <div class="scroll-divider"></div>
-                <p class="scroll-meta">Vinayak 9:00 AM • Ghritpan 9:30 AM</p>
-                <p class="scroll-meta">Kalash 10:30 AM • The Garden Asia</p>
-              </div>
-              <div class="scroll-roller bottom"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Event 3 -->
-        <div class="timeline-row row-left" data-reveal>
-          <div class="timeline-col scroll-col">
-            <div class="hanging-chains"><span></span><span></span></div>
-            <div class="velvet-scroll">
-              <div class="scroll-roller top"></div>
-              <div class="scroll-body">
-                <h3>DASTUR &amp; SANGEET</h3>
-                <span class="scroll-subtitle">Royal Traditions &amp; Musical Evening</span>
-                <div class="scroll-divider"></div>
-                <p class="scroll-meta">Dastur 3:00 PM • Sangeet 7:00 PM</p>
-                <p class="scroll-meta">The Garden Asia</p>
-              </div>
-              <div class="scroll-roller bottom"></div>
-            </div>
-          </div>
-          <div class="timeline-col date-col">
-            <div class="date-badge-minimal">
-              <span class="timeline-date">24 January 2027</span>
-              <span class="timeline-day">Sunday Evening</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Event 4 -->
-        <div class="timeline-row row-right" data-reveal>
-          <div class="timeline-col date-col">
-            <div class="date-badge-minimal">
-              <span class="timeline-date">25 January 2027</span>
-              <span class="timeline-day">Monday Morning</span>
-            </div>
-          </div>
-          <div class="timeline-col scroll-col">
-            <div class="hanging-chains"><span></span><span></span></div>
-            <div class="velvet-scroll">
-              <div class="scroll-roller top"></div>
-              <div class="scroll-body">
-                <h3>POOL PARTY &amp; HALDI</h3>
-                <span class="scroll-subtitle">Splash Festivities &amp; Haldi Mehndi</span>
-                <div class="scroll-divider"></div>
-                <p class="scroll-meta">Pool Party 7:00 AM • Haldi 10:00 AM</p>
-                <p class="scroll-meta">The Garden Asia</p>
-              </div>
-              <div class="scroll-roller bottom"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Event 5 -->
-        <div class="timeline-row row-left" data-reveal>
-          <div class="timeline-col scroll-col">
-            <div class="hanging-chains"><span></span><span></span></div>
-            <div class="velvet-scroll">
-              <div class="scroll-roller top"></div>
-              <div class="scroll-body">
-                <h3>VAR NIKASI &amp; BARAAT</h3>
-                <span class="scroll-subtitle">Royal Groom Procession</span>
-                <div class="scroll-divider"></div>
-                <p class="scroll-meta">Var Nikasi 3:00 PM • Baraat 5:30 PM</p>
-                <p class="scroll-meta">The Garden Asia</p>
-              </div>
-              <div class="scroll-roller bottom"></div>
-            </div>
-          </div>
-          <div class="timeline-col date-col">
-            <div class="date-badge-minimal">
-              <span class="timeline-date">25 January 2027</span>
-              <span class="timeline-day">Monday Afternoon</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Event 6 -->
-        <div class="timeline-row row-right" data-reveal>
-          <div class="timeline-col date-col">
-            <div class="date-badge-minimal">
-              <span class="timeline-date">25 January 2027</span>
-              <span class="timeline-day">Monday Night</span>
-            </div>
-          </div>
-          <div class="timeline-col scroll-col">
-            <div class="hanging-chains"><span></span><span></span></div>
-            <div class="velvet-scroll">
-              <div class="scroll-roller top"></div>
-              <div class="scroll-body">
-                <h3>RECEPTION &amp; PANIGRAHAN</h3>
-                <span class="scroll-subtitle">Aashirwad Samaroh &amp; Sacred Pheras</span>
-                <div class="scroll-divider"></div>
-                <p class="scroll-meta">Dinner 5:30 PM • Samdhi Milan 7:00 PM</p>
-                <p class="scroll-meta">Panigrahan 1:30 AM Midnight</p>
-              </div>
-              <div class="scroll-roller bottom"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3F. THE VENUE -->
-    <section class="editorial-section venue-section" data-reveal>
-      <p class="script-lead">Where magic awaits</p>
-      <h2 class="royal-heading">THE VENUE</h2>
-
-      <div class="maroon-venue-card">
-        <div class="venue-details-col">
-          <span class="venue-script">Join us at</span>
-          <h3 class="venue-title">THE GARDEN ASIA</h3>
-
-          <ul class="venue-info-list">
-            <li><span>📍</span><span>No. 40/2, Thagachuguppe Main Road, Kumbalgodu, Mysore Road, Bangalore - 560 074</span></li>
-            <li><span>📅</span><span>Monday, 25 January 2027</span></li>
-            <li><span>🕔</span><span>5:30 PM Onwards — Aashirwad Samaroh &amp; Priti Bhoj</span></li>
-          </ul>
-
-          <a class="gold-directions-btn"
-             href="https://maps.google.com/?q=The+Garden+Asia+Resort+Kumbalgodu+Mysore+Road+Bangalore"
-             target="_blank" rel="noopener noreferrer">
-            GET DIRECTIONS ↗
-          </a>
-        </div>
-
-        <div class="venue-map-col">
-          <div class="map-gold-frame">
-            <iframe
-              title="The Garden Asia Location Map"
-              src="https://www.google.com/maps?q=The+Garden+Asia+Resort+Kumbalgodu+Mysore+Road+Bangalore&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    // Auto-resolve image extensions (.png, .jpg, .jpeg) in case iPhone saved as .jpeg/.jpg
-    function resolveAssetFallbacks() {
-      const bgMap = [
-        { selector: '.door-leaf', base: 'teak-doors' },
-        { selector: '.palace-bg', base: 'royal-palace' }
-      ];
-      bgMap.forEach(({ selector, base }) => {
-        const probe = new Image();
-        probe.src = `${base}.png`;
-        probe.onerror = () => {
-          const probeJpg = new Image();
-          probeJpg.src = `${base}.jpg`;
-          probeJpg.onload = () => {
-            document.querySelectorAll(selector).forEach(el => el.style.backgroundImage = `url('${base}.jpg')`);
-          };
-          probeJpg.onerror = () => {
-            document.querySelectorAll(selector).forEach(el => el.style.backgroundImage = `url('${base}.jpeg')`);
-          };
-        };
-      });
-
-      document.querySelectorAll('img[src="blue-mandala.png"]').forEach(img => {
-        img.onerror = function () {
-          if (!this.dataset.triedJpg) {
-            this.dataset.triedJpg = '1';
-            this.src = 'blue-mandala.jpg';
-          } else if (!this.dataset.triedJpeg) {
-            this.dataset.triedJpeg = '1';
-            this.src = 'blue-mandala.jpeg';
-          } else {
-            this.style.display = 'none';
-          }
-        };
-      });
-    }
-    resolveAssetFallbacks();
-
-    const gatewayOverlay = document.getElementById('gatewayOverlay');
-    const doorPortal = document.getElementById('doorPortal');
-    const palaceHero = document.getElementById('palaceHero');
-    const btnReplayDoors = document.getElementById('btnReplayDoors');
-    const btnAutoTour = document.getElementById('btnAutoTour');
-    const tourBtnLabel = document.getElementById('tourBtnLabel');
-
-    let doorsOpen = false;
-    let autoTourActive = false;
-    let tourRafId = null;
-
-    function playRoyalChime() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        [261.63, 329.63, 392.0, 523.25].forEach((f, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, ctx.currentTime + idx * 0.12);
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.12);
-          gain.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + idx * 0.12 + 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.12 + 2.2);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.12);
-          osc.stop(ctx.currentTime + idx * 0.12 + 2.3);
-        });
-      } catch (e) {}
-    }
-
-    function openRoyalDoors() {
-      if (doorsOpen) return;
-      doorsOpen = true;
-      playRoyalChime();
-      gatewayOverlay.classList.add('opening');
-      setTimeout(() => {
-        gatewayOverlay.classList.add('opened');
-        palaceHero.classList.add('hero-active');
-      }, 1600);
-    }
-
-    function resetRoyalDoors() {
-      stopAutoTour();
-      doorsOpen = false;
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      palaceHero.classList.remove('hero-active');
-      gatewayOverlay.classList.remove('opened', 'opening');
-    }
-
-    doorPortal.addEventListener('click', openRoyalDoors);
-    doorPortal.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRoyalDoors(); }
-    });
-    btnReplayDoors.addEventListener('click', resetRoyalDoors);
-
-    const weddingTarget = new Date('2027-01-25T17:30:00+05:30').getTime();
-    function updateCountdown() {
-      const diff = Math.max(0, weddingTarget - Date.now());
-      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      document.getElementById('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-      document.getElementById('cdMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-      document.getElementById('cdSecs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    const scratchCanvas = document.getElementById('scratchCanvas');
-    const scratchCtx = scratchCanvas.getContext('2d');
-    let isScratching = false, scratchCleared = false;
-
-    function initScratchFoil() {
-      scratchCleared = false;
-      scratchCanvas.style.opacity = '1';
-      scratchCanvas.style.pointerEvents = 'auto';
-      const w = scratchCanvas.width, h = scratchCanvas.height;
-      const grad = scratchCtx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#D4AF37');
-      grad.addColorStop(0.35, '#F5D98B');
-      grad.addColorStop(0.7, '#B8860B');
-      grad.addColorStop(1, '#E6C260');
-      scratchCtx.globalCompositeOperation = 'source-over';
-      scratchCtx.fillStyle = grad;
-      scratchCtx.fillRect(0, 0, w, h);
-      scratchCtx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-      scratchCtx.lineWidth = 1;
-      for (let i = -h; i < w + h; i += 8) {
-        scratchCtx.beginPath(); scratchCtx.moveTo(i, 0); scratchCtx.lineTo(i + h, h); scratchCtx.stroke();
-      }
-      scratchCtx.fillStyle = '#4A2C06';
-      scratchCtx.font = '600 12px Montserrat, sans-serif';
-      scratchCtx.textAlign = 'center';
-      scratchCtx.fillText('✦ SCRATCH GOLD FOIL ✦', w / 2, h / 2 + 4);
-    }
-
-    function scratchAt(cx, cy) {
-      if (scratchCleared) return;
-      const r = scratchCanvas.getBoundingClientRect();
-      scratchCtx.globalCompositeOperation = 'destination-out';
-      scratchCtx.beginPath();
-      scratchCtx.arc((cx - r.left) * (scratchCanvas.width / r.width), (cy - r.top) * (scratchCanvas.height / r.height), 25, 0, Math.PI * 2);
-      scratchCtx.fill();
-    }
-
-    function revealScratchCard() {
-      scratchCleared = true;
-      scratchCanvas.style.opacity = '0';
-      scratchCanvas.style.pointerEvents = 'none';
-    }
-
-    scratchCanvas.addEventListener('mousedown', (e) => { isScratching = true; scratchAt(e.clientX, e.clientY); });
-    window.addEventListener('mouseup', () => { isScratching = false; });
-    scratchCanvas.addEventListener('mousemove', (e) => { if (isScratching) scratchAt(e.clientX, e.clientY); });
-    scratchCanvas.addEventListener('touchstart', (e) => { isScratching = true; scratchAt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-    scratchCanvas.addEventListener('touchmove', (e) => { if (isScratching) scratchAt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-    scratchCanvas.addEventListener('touchend', () => { isScratching = false; });
-    document.getElementById('btnRevealScratch').addEventListener('click', revealScratchCard);
-    initScratchFoil();
-
-    const mandalaLeft = document.getElementById('mandalaLeft');
-    const mandalaRight = document.getElementById('mandalaRight');
-    const jharokhaSection = document.getElementById('jharokhaSection');
-    const timelineStage = document.getElementById('timelineStage');
-    const slidingLantern = document.getElementById('slidingLantern');
-
-    function handleScrollEffects() {
-      const deg = window.scrollY * 0.05;
-      mandalaLeft.style.transform = `rotate(${deg}deg)`;
-      mandalaRight.style.transform = `rotate(${-deg}deg)`;
-      if (jharokhaSection.getBoundingClientRect().top < window.innerHeight * 0.82) {
-        jharokhaSection.classList.add('open');
-      }
-      const tRect = timelineStage.getBoundingClientRect();
-      const stageH = timelineStage.offsetHeight;
-      const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.55 - tRect.top) / stageH));
-      slidingLantern.style.top = `${20 + progress * Math.max(40, stageH - 80)}px`;
-    }
-
-    window.addEventListener('scroll', handleScrollEffects, { passive: true });
-    handleScrollEffects();
-
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('in-view'); });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
-
-    function stopAutoTour() {
-      autoTourActive = false;
-      if (tourRafId) cancelAnimationFrame(tourRafId);
-      tourBtnLabel.textContent = '▶ Play Reel';
-    }
-
-    function startAutoTour() {
-      if (autoTourActive) { stopAutoTour(); return; }
-      resetRoyalDoors();
-      initScratchFoil();
-      autoTourActive = true;
-      tourBtnLabel.textContent = '⏹ Stop';
-
-      setTimeout(() => { if (autoTourActive) openRoyalDoors(); }, 800);
-      setTimeout(() => {
-        if (!autoTourActive) return;
-        let lastTime = performance.now(), scratchTriggered = false;
-        function step(now) {
-          if (!autoTourActive) return;
-          const dt = (now - lastTime) / 1000;
-          lastTime = now;
-          if (window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 2) {
-            stopAutoTour(); return;
-          }
-          window.scrollBy(0, 175 * dt);
-          if (!scratchTriggered && scratchCanvas.getBoundingClientRect().top < window.innerHeight * 0.45) {
-            scratchTriggered = true;
-            revealScratchCard();
-          }
-          tourRafId = requestAnimationFrame(step);
-        }
-        tourRafId = requestAnimationFrame(step);
-      }, 3000);
-    }
-
-    btnAutoTour.addEventListener('click', startAutoTour);
-    window.addEventListener('wheel', () => { if (autoTourActive) stopAutoTour(); }, { passive: true });
-    window.addEventListener('touchmove', () => { if (autoTourActive) stopAutoTour(); }, { passive: true });
-  </script>
+/* auto reel */
+function stopTour(){touring=false;cancelAnimationFrame(raf);$('tourLbl').textContent='▶ Play Reel'}
+function startTour(){
+  if(touring){stopTour();return}
+  resetDoors();foil();touring=true;$('tourLbl').textContent='⏹ Stop';
+  setTimeout(()=>touring&&openDoors(),800);
+  setTimeout(()=>{if(!touring)return;let last=performance.now(),sd=false;
+    (function step(now){if(!touring)return;const dt=(now-last)/1e3;last=now;
+      if(scrollY>=document.documentElement.scrollHeight-innerHeight-2){stopTour();return}
+      scrollBy(0,175*dt);
+      if(!sd&&sc.getBoundingClientRect().top<innerHeight*.45){sd=true;unveil()}
+      raf=requestAnimationFrame(step)})(last)},3000)}
+$('tour').addEventListener('click',startTour);
+addEventListener('wheel',()=>touring&&stopTour(),{passive:true});
+addEventListener('touchmove',()=>touring&&stopTour(),{passive:true});
+</script>
 </body>
 </html>
-
-
-         
